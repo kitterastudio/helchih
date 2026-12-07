@@ -1,0 +1,2177 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meowfess · Найзуудаасаа асуулт асуудаг тоглоом</title>
+<meta name="description" content="Найзуудаасаа асуулт асуудаг монгол тоглоом. 800 гаруй асуулт, нэг утсаар 2-16 хүн. Үнэгүй, бүртгэлгүй.">
+<meta name="theme-color" content="#160e20">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="mn_MN">
+<meta property="og:title" content="Meowfess · Найзуудаасаа асуулт асуудаг тоглоом">
+<meta property="og:description" content="800 гаруй асуулт, нэг утсаар 2-16 хүн. Үнэгүй, бүртгэлгүй.">
+<meta property="og:url" content="https://meowfess.kittera.com/">
+<meta property="og:image" content="https://meowfess.kittera.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23f2483c'/%3E%3Cpath fill='%23fff' d='M8 8.5h16a1.5 1.5 0 0 1 1.5 1.5v9.5a1.5 1.5 0 0 1-1.5 1.5H14l-5.5 4v-4H8A1.5 1.5 0 0 1 6.5 19.5V10A1.5 1.5 0 0 1 8 8.5z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a party game read aloud at a table; every card says who holds the phone, who acts and what to do.
+   IDEA: a box of bright card packs; the table takes the colour of the card that was dealt.
+   PICTURE: on setup a fanned hand of cards; in play the dealt card sits on a stack with the type's big mark behind it.
+   COLOUR and TYPE: night plum room, five flat card colours, white cards, a colour per player; Montserrat 500 to 900.
+   LAYOUT: phones get one column with a sticky start bar; wide screens put the fan beside a setup panel. */
+:root{color-scheme:dark;
+--bg:#160e20;--bg2:#221832;--bg3:#2f2440;--ink:#fff;--mut:#b8acc8;--line:rgba(255,255,255,.1);
+--cink:#1c1428;--cmut:#6c6179;
+--q:#f2483c;--w:#3b67f5;--a:#8452f2;--n:#0c9e86;--d:#ea7d12}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip;min-height:100dvh;-webkit-tap-highlight-color:transparent}
+button{font-family:inherit;color:inherit}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#setup,#end{min-height:100dvh;background:radial-gradient(90% 50% at 90% 0%,rgba(132,82,242,.3),transparent 70%),radial-gradient(70% 40% at 0% 28%,rgba(242,72,60,.16),transparent 70%)}
+.wrap{max-width:1100px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px) 32px}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:start}
+@media(max-width:800px){.grid{grid-template-columns:minmax(0,1fr)}}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{flex:none;width:clamp(50px,9vw,66px);aspect-ratio:1;border-radius:30%;background:var(--q);display:grid;place-items:center;box-shadow:0 12px 26px -10px rgba(242,72,60,.75);transform:rotate(-7deg)}
+.logo svg{width:54%;height:54%;color:#fff}
+.brand h1{font-size:clamp(44px,10vw,76px);font-weight:900;line-height:1;letter-spacing:-.04em;margin:0}
+.lede{max-width:28em;margin:14px 0 0;font-size:17px;color:var(--mut)}
+.lede b{color:var(--ink);font-weight:700}
+.fan{position:relative;height:clamp(290px,38vw,470px);margin-top:8px}
+.fc{position:absolute;left:50%;top:50%;width:min(50%,250px);aspect-ratio:5/7;background:#fff;color:var(--cink);border-radius:22px;padding:14px;box-shadow:0 26px 46px -18px rgba(0,0,0,.75);display:flex;flex-direction:column;gap:10px}
+.fc .fwho{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--cmut)}
+.fc .fwho b{color:var(--cink)}
+.fc p{margin:auto 0;font-weight:800;font-size:clamp(15px,2vw,19px);line-height:1.22}
+.f1{transform:translate(-50%,-50%) translate(-35%,7%) rotate(-12deg)}
+.f2{transform:translate(-50%,-50%) translate(35%,5%) rotate(11deg)}
+.f3{transform:translate(-50%,-53%) rotate(-1.5deg)}
+.pill{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;padding:5px 12px 5px 7px;border-radius:999px;background:var(--tc);color:#fff;font-weight:800;font-size:13px;white-space:nowrap}
+.pill svg{width:18px;height:18px;flex:none}
+.t-q{--tc:var(--q)}.t-w{--tc:var(--w)}.t-a{--tc:var(--a)}.t-n{--tc:var(--n)}.t-d{--tc:var(--d)}
+.av{display:inline-grid;place-items:center;flex:none;width:var(--s,28px);height:var(--s,28px);border-radius:50%;background:var(--c);color:#fff;font-weight:800;font-size:calc(var(--s,28px) * .45);line-height:1;box-shadow:0 0 0 2px var(--ring,transparent)}
+.avs{display:inline-flex;flex:none}
+.avs .av{margin-left:-9px;--ring:#fff}
+.avs .av:first-child{margin-left:0}
+.more{display:inline-grid;place-items:center;width:var(--s,28px);height:var(--s,28px);margin-left:-9px;border-radius:50%;background:#ece6f1;color:var(--cmut);font-size:12px;font-weight:800;box-shadow:0 0 0 2px #fff}
+.panel{background:var(--bg2);border:1px solid var(--line);border-radius:28px;padding:clamp(18px,3vw,30px)}
+@media(max-width:800px){.panel{background:none;border:0;border-radius:0;padding:0}}
+.sec{margin-bottom:28px}
+.sec h2{display:flex;align-items:baseline;gap:10px;font-size:18px;font-weight:800;margin:0 0 4px}
+.count{margin-left:auto;font-size:13px;font-weight:700;color:var(--mut)}
+.sub{margin:0 0 14px;font-size:14px;color:var(--mut)}
+.addrow{display:flex;gap:8px;margin:0 0 12px}
+input{flex:1;font:600 16px Montserrat,system-ui,sans-serif;min-height:52px;padding:0 16px;border:1px solid var(--line);border-radius:16px;background:var(--bg3);color:var(--ink)}
+input::placeholder{color:var(--mut)}
+.plist{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:4px 2px 4px 4px;border-radius:999px;background:var(--bg3);font-weight:700;font-size:15px}
+.x{width:38px;height:38px;border:0;border-radius:50%;background:none;color:var(--mut);cursor:pointer;display:grid;place-items:center}
+.x svg{width:13px;height:13px}
+.empty{margin:0;color:var(--mut);font-size:14px}
+.dlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.deck{position:relative;text-align:left;display:flex;flex-direction:column;gap:2px;padding:14px;min-height:136px;border:0;border-radius:22px;background:var(--bg3);cursor:pointer;transition:background-color .2s,transform .08s}
+.deck:active{transform:scale(.98)}
+.deck .di{width:42px;height:42px;border-radius:14px;background:var(--dc);display:grid;place-items:center;margin-bottom:10px;transition:background-color .2s}
+.deck .di svg{width:22px;height:22px;color:#fff}
+.deck .ck{position:absolute;top:12px;right:12px;width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.3);display:grid;place-items:center}
+.deck .ck svg{width:14px;height:14px;color:var(--dc);opacity:0}
+.deck[aria-pressed=true]{background:var(--dc);box-shadow:0 14px 28px -16px var(--dc)}
+.deck[aria-pressed=true] .di{background:rgba(255,255,255,.22)}
+.deck[aria-pressed=true] .ck{background:#fff;border-color:#fff}
+.deck[aria-pressed=true] .ck svg{opacity:1}
+.dn{font-size:16px;font-weight:800;line-height:1.25}
+.dd{font-size:13px;line-height:1.35;color:var(--mut)}
+.dc{margin-top:auto;padding-top:6px;font-size:12px;font-weight:700;color:var(--mut)}
+.deck[aria-pressed=true] .dd,.deck[aria-pressed=true] .dc{color:rgba(255,255,255,.9)}
+.hint{min-height:1.5em;font-size:14px;color:var(--mut);margin:0 0 10px}
+.hint b{color:var(--ink)}
+@media(max-width:800px){.go{position:sticky;bottom:0;z-index:5;margin:0 calc(-1 * max(4vw,16px));padding:24px max(4vw,16px) 16px;background:linear-gradient(to top,var(--bg) calc(100% - 22px),rgba(22,14,32,0))}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 18px;border:0;border-radius:18px;font-weight:800;font-size:16px;cursor:pointer;transition:transform .08s,opacity .15s;white-space:nowrap;line-height:1.15}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.cta{width:100%;min-height:60px;font-size:18px;background:var(--q);color:#fff;box-shadow:0 16px 30px -14px rgba(242,72,60,.85)}
+.light{background:#fff;color:var(--cink)}
+.soft{background:var(--bg3);color:var(--ink)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.types{list-style:none;margin:26px 0 0;padding:18px;border-radius:22px;background:var(--bg3);display:grid;gap:14px}
+@media(max-width:800px){.types{background:var(--bg2)}}
+.types h3{margin:0;font-size:16px;font-weight:800}
+.types li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start}
+.types .ti{width:36px;height:36px;border-radius:12px;background:var(--tc);display:grid;place-items:center}
+.types .ti svg{width:20px;height:20px;color:#fff}
+.types b{display:block;font-size:15px}
+.types span{font-size:14px;color:var(--mut);line-height:1.4}
+.types .tip{grid-template-columns:minmax(0,1fr);font-size:14px;color:var(--mut);padding-top:12px;border-top:1px solid var(--line)}
+#play{position:relative;min-height:100dvh;overflow:hidden;background-color:var(--tc,var(--bg));background-image:radial-gradient(110% 70% at 100% 0%,rgba(255,255,255,.2),transparent 55%),radial-gradient(90% 60% at 0% 100%,rgba(0,0,0,.24),transparent 60%);transition:background-color .35s ease}
+.mark{position:absolute;top:64px;right:-56px;width:min(72vw,320px);height:min(72vw,320px);color:rgba(255,255,255,.12);pointer-events:none;transform:rotate(-12deg)}
+.pw{position:relative;max-width:560px;margin:0 auto;padding:14px max(4vw,16px) 28px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rb{width:46px;height:46px;border:0;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;cursor:pointer;color:#fff}
+.rb svg{width:20px;height:20px}
+.gh{min-height:46px;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.2);color:#fff;font-size:15px}
+.cnt{font-size:14px;font-weight:800;color:rgba(255,255,255,.92)}
+.pass{display:flex;align-items:center;gap:10px;margin:18px 2px 14px;font-size:15px;font-weight:600;color:rgba(255,255,255,.95);min-height:32px}
+.pass b{font-weight:800;color:#fff}
+.stack{position:relative}
+.stack::before,.stack::after{content:"";position:absolute;left:16px;right:16px;bottom:-10px;height:50%;border-radius:24px;background:rgba(255,255,255,.5)}
+.stack::after{left:32px;right:32px;bottom:-20px;background:rgba(255,255,255,.26)}
+.card{position:relative;z-index:1;background:#fff;color:var(--cink);border-radius:28px;box-shadow:0 26px 50px -20px rgba(0,0,0,.5);padding:20px 20px 18px;min-height:min(56vh,460px);display:flex;flex-direction:column;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.chead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.like{width:44px;height:44px;border:0;border-radius:50%;background:#f3eff6;color:#b7aec2;cursor:pointer;display:grid;place-items:center;flex:none}
+.like svg{width:21px;height:21px}
+.like[aria-pressed=true]{color:#fff;background:var(--tc)}
+.cwho{display:flex;align-items:center;gap:10px;margin:18px 0 0;font-size:16px;font-weight:700;color:var(--cmut)}
+.cwho b{font-size:20px;font-weight:900;color:var(--cink)}
+.cq{flex:1;display:flex;align-items:center;margin:12px 0 16px;font-weight:800;font-size:clamp(24px,6.6vw,34px);line-height:1.2;letter-spacing:-.01em;text-wrap:balance}
+.opts{flex:1;display:grid;align-content:center;gap:8px;margin:16px 0}
+.opt{display:flex;gap:12px;align-items:center;padding:14px;border-radius:18px;background:color-mix(in srgb,var(--tc) 11%,#fff);font-weight:800;font-size:clamp(18px,5vw,23px);line-height:1.25}
+.opt i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--tc);color:#fff;display:grid;place-items:center;font-style:normal;font-size:15px;font-weight:900}
+.or{text-align:center;font-size:14px;font-weight:800;color:var(--cmut)}
+.rule{margin:0;padding-top:14px;border-top:1px solid #ece6f1;font-size:14.5px;line-height:1.45;color:var(--cmut)}
+.card.in{animation:deal .36s cubic-bezier(.2,.8,.3,1)}
+@keyframes deal{from{transform:translateY(26px) rotate(-2deg) scale(.95)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){.card.in{animation:none}#play{transition:none}.btn,.deck{transition:none}}
+.acts{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1.5fr);gap:10px;margin-top:34px}
+.acts .gh{min-height:58px;border-radius:18px;font-size:16px;padding:0 10px}
+.ic svg{width:22px;height:22px}
+#skip{flex-direction:column;gap:0}
+#skip small{display:block;font-size:12px;font-weight:700;opacity:.9}
+#next{min-height:58px;font-size:17px;box-shadow:0 14px 26px -14px rgba(0,0,0,.45)}
+.toks{display:flex;align-items:center;gap:8px;overflow-x:auto;margin-top:16px;padding-bottom:4px;scrollbar-width:none}
+.toks .lb{flex:none;font-size:13px;font-weight:700;color:rgba(255,255,255,.85)}
+.tok{flex:none;display:inline-flex;align-items:center;gap:6px;padding:3px 11px 3px 3px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;font-weight:700;font-size:13px;white-space:nowrap}
+.tok i{font-style:normal;letter-spacing:2px;opacity:.95}
+.tok.on{background:#fff;color:var(--cink)}
+.swipe{text-align:center;font-size:13px;color:rgba(255,255,255,.8);margin:14px 0 0}
+.et{font-size:clamp(32px,7vw,48px);font-weight:900;letter-spacing:-.02em;line-height:1.05;margin:6px 0 20px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.stat,.aw,.box{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:14px}
+.stat b{display:block;font-size:clamp(26px,6vw,36px);font-weight:900;line-height:1.1}
+.stat span{font-size:13px;color:var(--mut)}
+.aws{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:12px}
+.aw{display:flex;align-items:center;gap:12px}
+.aw div span{display:block;font-size:13px;color:var(--mut)}
+.aw div b{display:block;font-size:19px;font-weight:900;line-height:1.2;margin:2px 0}
+.box{margin-bottom:12px}
+.box h3{margin:0 0 8px;font-size:16px;font-weight:800}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:9px 4px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:12px;font-weight:700;color:var(--mut)}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+td .nmc{display:inline-flex;align-items:center;gap:8px}
+tr:last-child td{border-bottom:0}
+.liked{margin:0;padding-left:20px}.liked li{margin:6px 0}
+.acts2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px}
+@media(max-width:480px){
+ .acts2{grid-template-columns:minmax(0,1fr)}#again{order:-1}
+ .stat{padding:12px 10px}
+ .card{padding:18px 16px 16px;border-radius:24px}
+}
+.tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.lvl{display:inline-flex;align-items:center;gap:7px;padding:5px 11px 5px 9px;border-radius:999px;background:#f1edf5;color:#776c86;font-weight:800;font-size:13px;white-space:nowrap}
+.lvl i{display:inline-flex;align-items:flex-end;gap:2px;height:14px}
+.lvl i b{width:4px;border-radius:2px;background:#d9d1e2}
+.lvl i b:nth-child(1){height:7px}.lvl i b:nth-child(2){height:10.5px}.lvl i b:nth-child(3){height:14px}
+.lvl.l1 i b:nth-child(1),.lvl.l2 i b:nth-child(-n+2),.lvl.l3 i b{background:currentColor}
+.lvl.l2{color:#b85a06;background:#fdf0e3}
+.lvl.l3{color:#c8302f;background:#fde9e8}
+.deck.new{background:none;box-shadow:inset 0 0 0 2px rgba(255,255,255,.2)}
+.deck.new .dc{color:var(--ink)}
+.dtools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;margin-top:10px}
+.lnk{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 2px;border:0;background:none;color:var(--ink);font-weight:700;font-size:15px;cursor:pointer}
+.lnk svg{width:18px;height:18px;color:#5cc2ec}
+.sw{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-left:auto;padding:0;border:0;background:none;color:var(--mut);font-weight:600;font-size:14px;cursor:pointer;text-align:left}
+.sw .knob{flex:none;position:relative;width:44px;height:26px;border-radius:999px;background:var(--bg3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);transition:background-color .2s}
+.sw .knob::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw[aria-pressed=true]{color:var(--ink)}
+.sw[aria-pressed=true] .knob{background:var(--n)}
+.sw[aria-pressed=true] .knob::after{transform:translateX(18px)}
+.types .tip b{display:inline;font-size:inherit;color:var(--ink)}
+.wide{width:100%;margin:0 0 10px}
+.wide svg{width:20px;height:20px}
+dialog{width:min(560px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);margin:auto;padding:0;border:1px solid var(--line);border-radius:28px;background:var(--bg2);color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.75);overflow:hidden}
+dialog::backdrop{background:rgba(10,6,16,.74)}
+.dlg{display:flex;flex-direction:column;max-height:calc(100dvh - 26px)}
+.dh{display:flex;align-items:center;gap:12px;padding:18px 14px 4px 20px}
+.dh h2{flex:1;margin:0;font-size:20px;font-weight:900;line-height:1.2}
+.dh .count{margin-left:0}
+.dh .x{width:44px;height:44px;flex:none}
+.dh .x svg{width:15px;height:15px}
+.dic{flex:none;width:40px;height:40px;border-radius:13px;background:var(--dc);display:grid;place-items:center}
+.dic svg{width:21px;height:21px;color:#fff}
+.db{padding:8px 20px 4px;overflow-y:auto;overscroll-behavior:contain}
+.dp{margin:6px 0 10px;font-size:16px}
+.dp.mut{font-size:14px;color:var(--mut)}
+.df{display:flex;flex-wrap:wrap;gap:10px;padding:14px 20px 20px;border-top:1px solid var(--line)}
+.df .btn{flex:1 1 200px}
+.df .btn svg{width:20px;height:20px}
+.df .cta{width:auto;min-height:54px;font-size:16px}
+.lbl{margin:14px 0 8px;font-size:14px;font-weight:700}
+.tchips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tch{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 7px;border:0;border-radius:999px;background:var(--bg3);color:var(--ink);font-weight:700;font-size:14px;cursor:pointer}
+.tch .ti,.clist .ti{flex:none;width:30px;height:30px;border-radius:50%;background:var(--tc);display:grid;place-items:center}
+.tch .ti svg,.clist .ti svg{width:16px;height:16px;color:#fff}
+.tch[aria-pressed=true]{background:var(--tc);color:#fff}
+.tch[aria-pressed=true] .ti{background:rgba(255,255,255,.24)}
+textarea{display:block;width:100%;min-height:100px;resize:vertical;font:600 16px/1.45 Montserrat,system-ui,sans-serif;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--bg3);color:var(--ink)}
+textarea::placeholder,.ab input::placeholder{color:var(--mut)}
+.left{margin:6px 2px 0;text-align:right;font-size:13px;color:var(--mut)}
+.ab{display:grid;gap:8px}
+.ab input{width:100%}
+.frow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.seg{display:inline-flex;padding:3px;border-radius:15px;background:var(--bg3)}
+.seg button{min-height:42px;padding:0 16px;border:0;border-radius:12px;background:none;color:var(--mut);font-weight:700;font-size:14px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:var(--cink)}
+.add{min-height:48px}
+.add svg{width:18px;height:18px}
+.msg{min-height:1.5em;margin:8px 0 0;font-size:14px;color:var(--mut)}
+.msg.err{color:#ff9a90}
+.clist{list-style:none;margin:10px 0 8px;padding:12px 0 0;border-top:1px solid var(--line);display:grid;gap:8px}
+.clist li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 2px 8px 10px;border-radius:18px;background:var(--bg3)}
+.clist li.empty{display:block;padding:14px;background:none;color:var(--mut);font-size:14px}
+.clist small{display:block;font-size:12px;font-weight:700;color:var(--mut)}
+.clist p{margin:1px 0 0;font-size:15px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.simg{display:block;width:100%;height:auto;border-radius:18px;background:var(--bg3)}
+.simg.wait{aspect-ratio:4/5;display:grid;place-items:center;color:var(--mut);font-weight:700;font-size:15px}
+@media(max-width:600px){
+ dialog{width:100vw;max-height:94dvh;margin:auto 0 0;border-radius:28px 28px 0 0;border-bottom:0}
+ .dlg{max-height:94dvh}
+ .df{padding-bottom:max(20px,env(safe-area-inset-bottom))}
+}
+@media(max-width:380px){.sw{margin-left:0}}
+:root{--r:#cf2f86}
+.t-r{--tc:var(--r)}
+.prog{flex:1;display:flex;align-items:center;gap:10px;min-width:0}
+.bar{flex:1;height:10px;border-radius:99px;background:rgba(0,0,0,.2);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:inherit;background:#fff;transition:width .35s ease}
+.ptsc{display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;background:#e6f6ec;color:#17794a;font-weight:800;font-size:13px;white-space:nowrap}
+.pn{color:var(--c);font-weight:900}
+.tmw{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 16px}
+.tmr{position:relative;flex:none;display:grid;place-items:center;width:86px;height:86px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
+.tmr svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.tmr circle{fill:none;stroke-width:7}
+.tmr .tr{stroke:color-mix(in srgb,var(--tc) 16%,#fff)}
+.tmr .tf{stroke:var(--tc);stroke-linecap:round;stroke-dasharray:201.1;stroke-dashoffset:0}
+.tmr.run .tf{animation:tdrain var(--dur,10s) linear forwards}
+.tmr.done .tf{stroke-dashoffset:201.1}
+@keyframes tdrain{to{stroke-dashoffset:201.1}}
+.tmr b{position:relative;font-size:24px;font-weight:900;color:var(--tc);letter-spacing:.02em}
+.tmr.run b{color:var(--cink)}
+.tmr.done b{font-size:13px;color:#c8302f}
+.tml{font-size:14px;font-weight:700;color:var(--cmut)}
+.rate{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.rate button{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px 0 11px;border:1px solid #e6e0ec;border-radius:999px;background:#fff;color:var(--cmut);font-weight:700;font-size:14px;cursor:pointer}
+.rate svg{width:19px;height:19px}
+.rate [data-rate="1"][aria-pressed=true]{background:#fff0e3;border-color:#f3b07a;color:#b85a06}
+.rate [data-rate="-1"][aria-pressed=true]{background:#efeaf4;border-color:#c9bfd6;color:#3f3650}
+.acts .btn svg{width:20px;height:20px}
+.acts.own #skip{background:#c8302f;color:#fff}
+.acts.own #next{background:#1f9d55;color:#fff;box-shadow:0 14px 26px -14px rgba(0,0,0,.45)}
+.tok i{font-style:normal;font-weight:900;letter-spacing:0;min-width:1.2em;text-align:right}
+.lenrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin:0 0 14px}
+.lenrow>span{font-size:15px;font-weight:800}
+@media(max-width:360px){.lenrow .seg button{padding:0 11px}}
+@media(prefers-reduced-motion:reduce){.tmr.run .tf{animation-duration:0s}.bar i{transition:none}}
+.acts.own #skip{flex-direction:row;gap:8px}
+.acts svg{flex:none}
+.acts.own{grid-template-columns:56px minmax(0,1fr) minmax(0,1fr)}
+.acts.own .btn{gap:6px;padding:0 8px}
+.acts.own .btn svg{width:18px;height:18px}
+.chead .ptsc{flex:none}
+@media(max-width:360px){.acts.own #skip svg,.acts.own #next svg{display:none}.acts.own #skip,.acts.own #next{font-size:15px}}
+@media(max-width:400px){#sum th{font-size:11px}#sum th,#sum td{padding:8px 3px}#sum td .nmc{gap:6px}}
+
+/* v6: тоглогчдын нэмсэн карт */
+.cmt{display:inline-flex;align-items:center;gap:5px;padding:5px 10px 5px 8px;border-radius:999px;background:#e4f2fa;color:#0f6f93;font-weight:800;font-size:12px;white-space:nowrap}
+.cmt svg{width:14px;height:14px;flex:none}
+
+/* v7: түгжээтэй багц */
+.deck.lock .lk{position:absolute;top:12px;right:12px;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center}
+.deck.lock .lk svg{width:14px;height:14px;color:#fff;opacity:.85}
+.deck.lock .di{box-shadow:inset 0 0 0 2px rgba(255,255,255,.08)}
+.deck.lock .dc{color:#f3c969}
+.lklist{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.lklist li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;padding:10px 12px 10px 10px;border-radius:18px;background:var(--bg3)}
+.lklist .ti{flex:none;width:30px;height:30px;border-radius:50%;background:var(--tc);display:grid;place-items:center}
+.lklist .ti svg{width:16px;height:16px;color:#fff}
+.lklist p{margin:0;font-size:15px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.lkform{display:flex;gap:8px}
+.lkform input{flex:1;min-width:0;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg3);color:var(--ink);font:inherit;font-size:16px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.lkform .btn{flex:none}
+.lkform input::placeholder{text-transform:none;letter-spacing:0;font-weight:600}
+.lenrow .mnote{flex-basis:100%;margin:-2px 0 0;font-size:13px;color:var(--mut)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-q" viewBox="0 0 24 24"><path fill="currentColor" d="M4 4.5h16a1.5 1.5 0 0 1 1.5 1.5v9.5a1.5 1.5 0 0 1-1.5 1.5H10l-5.5 4v-4H4a1.5 1.5 0 0 1-1.5-1.5V6A1.5 1.5 0 0 1 4 4.5z"/></symbol>
+ <symbol id="i-w" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M3 12h16M13 5.5l6.5 6.5-6.5 6.5"/></symbol>
+ <symbol id="i-a" viewBox="0 0 24 24"><rect x="2.5" y="5" width="8.5" height="14" rx="2" fill="currentColor"/><rect x="13.3" y="6.2" width="7.2" height="11.6" rx="1.6" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+ <symbol id="i-n" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M8 12.5V6.5M11 11.5V4M14 11.5V5M17 13V8.5M6 12.5c0 5 2.7 8.5 6.8 8.5 3.6 0 5.7-2.9 5.7-7.5"/></symbol>
+ <symbol id="i-d" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.6l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></symbol>
+ <symbol id="i-friends" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="9" cy="8" r="3.3"/><circle cx="16.8" cy="9.2" r="2.6"/><path d="M2.8 19.5c0-3.5 2.8-5.9 6.2-5.9s6.2 2.4 6.2 5.9z"/><path d="M15.2 14.2c.5-.2 1.1-.3 1.6-.3 2.6 0 4.4 1.9 4.4 4.9h-4.6c-.1-1.8-.6-3.4-1.4-4.6z"/></g></symbol>
+ <symbol id="i-work" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.6"/><path d="M9 7V5.6A1.6 1.6 0 0 1 10.6 4h2.8A1.6 1.6 0 0 1 15 5.6V7M3 12.5h18"/></g></symbol>
+ <symbol id="i-heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-8.5-5.2-8.5-11.2A4.8 4.8 0 0 1 12 6.6a4.8 4.8 0 0 1 8.5 3.2C20.5 15.8 12 21 12 21z"/></symbol>
+ <symbol id="i-family" viewBox="0 0 24 24"><path fill="currentColor" d="M3 11.2 12 4l9 7.2V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+ <symbol id="i-hot" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2c.9 3.6 5.8 5.8 5.8 11.4a5.8 5.8 0 0 1-11.6 0c0-2.8 1.7-4.6 2.8-5.7 0 1.9.9 3 2 3.1-.3-3.4-.6-5.8 1-8.8z"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></symbol>
+ <symbol id="i-ok" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+ <symbol id="i-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" d="M14.5 5 7.5 12l7 7"/></symbol>
+ <symbol id="i-back" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M9 5L3.5 10.5 9 16M4 10.5h10a6 6 0 0 1 0 12h-2"/></symbol>
+ <symbol id="i-r" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.6M9.5 2.8h5M18.6 6.4l1.4-1.4"/></g></symbol>
+ <symbol id="i-meh" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 15.5h7"/></g><circle cx="9" cy="10" r="1.3" fill="currentColor"/><circle cx="15" cy="10" r="1.3" fill="currentColor"/></symbol>
+ <symbol id="i-pen" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4zM13.5 6.5l4 4"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="i-share" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 13v5.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V13"/></symbol>
+ <symbol id="i-lock" viewBox="0 0 24 24"><path fill="currentColor" d="M7 10V7.5a5 5 0 0 1 10 0V10h.5A1.5 1.5 0 0 1 19 11.5v8a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5v-8A1.5 1.5 0 0 1 6.5 10zm2.2 0h5.6V7.5a2.8 2.8 0 0 0-5.6 0z"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5c.6 4.6 2.9 6.9 7.5 7.5-4.6.6-6.9 2.9-7.5 7.5-.6-4.6-2.9-6.9-7.5-7.5 4.6-.6 6.9-2.9 7.5-7.5zm6.5 12c.3 2 1.2 2.9 3.2 3.2-2 .3-2.9 1.2-3.2 3.2-.3-2-1.2-2.9-3.2-3.2 2-.3 2.9-1.2 3.2-3.2z"/></symbol>
+<symbol id="i-secret" viewBox="0 0 24 24"><path fill="currentColor" d="M12 5c5 0 8.6 3.6 10 7-1.4 3.4-5 7-10 7S3.4 15.4 2 12c1.4-3.4 5-7 10-7zm0 3.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6zm0 2.1a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4z"/></symbol>
+<symbol id="i-men" viewBox="0 0 24 24"><path fill="currentColor" d="M14 3h7v7h-2.2V6.8l-4.1 4.1A6.5 6.5 0 1 1 13.1 9.3l4.1-4.1H14zM9.5 10.2a4.3 4.3 0 1 0 0 8.6 4.3 4.3 0 0 0 0-8.6z"/></symbol>
+<symbol id="i-girls" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a6.5 6.5 0 0 1 1.1 12.9V17h2.6v2.2h-2.6V22h-2.2v-2.8H8.3V17h2.6v-2.1A6.5 6.5 0 0 1 12 2zm0 2.2a4.3 4.3 0 1 0 0 8.6 4.3 4.3 0 0 0 0-8.6z"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7.5 10.5 12 15l4.5-4.5M5 20h14"/></symbol>
+</svg>
+
+<main>
+<section id="setup">
+ <div class="wrap">
+  <div class="grid">
+   <div class="hero">
+    <div class="brand"><span class="logo"><svg aria-hidden="true"><use href="#i-q"/></svg></span><h1>Meowfess</h1></div>
+    <p class="lede">Найзуудаасаа асуулт асуудаг тоглоом. <b>Нэг утсыг тойруулан дамжуулж</b>, гарсан картыг чангаар уншаад биелүүлнэ.</p>
+    <div class="fan" aria-hidden="true">
+     <div class="fc f1 t-n"><span class="pill"><svg><use href="#i-n"/></svg>Гараа өргө</span><span class="fwho"><span class="avs"><span class="av" style="--c:#3b67f5;--s:22px">Б</span><span class="av" style="--c:#e23d7f;--s:22px">С</span><span class="av" style="--c:#0c9e86;--s:22px">Т</span></span><b>Бүгд</b> оролцоно</span><p>Мессежээ буруу хүн рүү явуулж байсан хүн гараа өргө.</p></div>
+     <div class="fc f2 t-w"><span class="pill"><svg><use href="#i-w"/></svg>Хэн нь вэ?</span><span class="fwho"><span class="avs"><span class="av" style="--c:#ea6a12;--s:22px">А</span><span class="av" style="--c:#3b67f5;--s:22px">Б</span></span><b>Бүгд</b> заана</span><p>Хэн нь хамгийн түрүүнд гэрлэх вэ?</p></div>
+     <div class="fc f3 t-q"><span class="pill"><svg><use href="#i-q"/></svg>Асуулт</span><span class="fwho"><span class="av" style="--c:#e23d7f;--s:24px">С</span><b>Сараа</b> хариулна</span><p>Хамгийн сүүлд хэзээ уйлсан бэ? Юунаас болсон бэ?</p></div>
+    </div>
+   </div>
+   <div class="panel">
+    <div class="sec">
+     <h2>Хэн хэн тоглох вэ? <span id="pcount" class="count"></span></h2>
+     <p class="sub">Тоглох хүн бүрийн нэрийг нэм. Дор хаяж 2 хүн.</p>
+     <form id="addf" class="addrow" autocomplete="off">
+      <label for="nm" class="vh">Тоглогчийн нэр</label>
+      <input id="nm" maxlength="20" placeholder="Жишээ нь: Болд" enterkeyhint="done">
+      <button class="btn light" type="submit">Нэмэх</button>
+     </form>
+     <div id="plist" class="plist"></div>
+    </div>
+    <div class="sec">
+     <h2>Ямар сэдвээр тоглох вэ?</h2>
+     <p id="dsub" class="sub">Нэгийг эсвэл хэд хэдийг сонгож болно.</p>
+     <div id="dlist" class="dlist"></div>
+     <div class="dtools">
+      <button id="editCustom" class="lnk" type="button" hidden></button>
+      <button id="nohot" class="sw" type="button" aria-pressed="false"><span class="knob" aria-hidden="true"></span>Насанд хүрэгчдийн багцуудыг нуух</button>
+     </div>
+    </div>
+    <div class="lenrow"><span>Асуултын түвшин</span><div id="modeSeg" class="seg" role="group" aria-label="Асуултын түвшин"><button type="button" data-mode="easy">Хөнгөн</button><button type="button" data-mode="ramp">Аажмаар</button><button type="button" data-mode="deep">Гүн</button></div><p id="modeNote" class="mnote"></p></div>
+    <div class="lenrow"><span>Тоглолтын урт</span><div id="lenSeg" class="seg" role="group" aria-label="Тоглолтын урт"><button type="button" data-len="20">20 карт</button><button type="button" data-len="30">30 карт</button><button type="button" data-len="50">50 карт</button></div></div>
+    <div class="go">
+     <p id="hint" class="hint"></p>
+     <button id="start" class="btn cta" type="button">Тоглож эхлэх</button>
+    </div>
+    <ul id="types" class="types"></ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="play" hidden>
+ <svg class="mark" aria-hidden="true"><use id="markUse" href="#i-q"/></svg>
+ <div class="pw">
+  <div class="top">
+   <button id="toSetup" class="rb" type="button" aria-label="Тохиргоо руу буцах"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+   <div class="prog"><span class="bar"><i id="progFill"></i></span><span id="cnt" class="cnt"></span></div>
+   <button id="toEnd" class="btn gh" type="button">Дуусгах</button>
+  </div>
+  <p id="pass" class="pass"></p>
+  <div class="stack"><article id="card" class="card" aria-live="polite"></article></div>
+  <div id="acts" class="acts">
+   <button id="undo" class="btn gh ic" type="button" aria-label="Өмнөх карт руу буцах"><svg aria-hidden="true"><use href="#i-back"/></svg></button>
+   <button id="skip" class="btn gh" type="button"></button>
+   <button id="next" class="btn light" type="button">Дараагийн карт</button>
+  </div>
+  <div id="toks" class="toks"></div>
+  <p id="swipe" class="swipe"></p>
+ </div>
+</section>
+
+<section id="end" hidden>
+ <div class="wrap"><div class="pw">
+  <h2 class="et">Тоглолт дууслаа</h2>
+  <div id="sum"></div>
+  <button id="share" class="btn light wide" type="button"><svg aria-hidden="true"><use href="#i-share"/></svg>Зураг болгож хуваалцах</button>
+  <div class="acts2">
+   <button id="resume" class="btn soft" type="button">Үргэлжлүүлэх</button>
+   <button id="again" class="btn cta" type="button">Шинээр эхлэх</button>
+   <button id="toSetup2" class="btn soft" type="button">Тохиргоо</button>
+  </div>
+ </div></div>
+</section>
+</main>
+
+<dialog id="lockDlg" aria-labelledby="lockT">
+ <div class="dlg">
+  <div class="dh"><span id="lockIc" class="dic"></span><h2 id="lockT">Түгжээтэй багц</h2>
+   <button id="lockClose" class="x" type="button" aria-label="Хаах"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="db">
+   <p id="lockNote" class="dp mut"></p>
+   <p class="lbl">Ийм асуулт бий</p>
+   <ul id="lockList" class="lklist"></ul>
+   <p class="dp">Энэ багц одоохондоо түгжээтэй. Нээх код байвал оруулаарай.</p>
+   <form id="lockForm" class="lkform" autocomplete="off"><label for="lockCode" class="vh">Нээх код</label><input id="lockCode" maxlength="24" placeholder="Нээх код" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done"><button class="btn light" type="submit">Нээх</button></form>
+   <p id="lockMsg" class="msg" aria-live="polite"></p>
+  </div>
+ </div>
+</dialog>
+
+<dialog id="ageDlg" aria-labelledby="ageT">
+ <div class="dlg">
+  <div class="dh"><span class="dic" style="--dc:#d63b3b"><svg aria-hidden="true"><use href="#i-hot"/></svg></span><h2 id="ageT">Насанд хүрэгчдэд зориулсан багц</h2></div>
+  <div class="db"><p class="dp">Энэ багцад хайр дурлал, нууц, болзооны тухай асуулт бий. Энд тоглож буй хүн бүр 18 нас хүрсэн үү?</p>
+   <p class="dp mut">Хэн ч хүсээгүй асуултдаа хариулах албагүй. Хариулахгүй бол «Чадаагүй» дарна.</p></div>
+  <div class="df"><button id="ageYes" class="btn cta" type="button">Тийм, бүгд 18 нас хүрсэн</button><button id="ageNo" class="btn soft" type="button">Үгүй</button></div>
+ </div>
+</dialog>
+
+<dialog id="customDlg" aria-labelledby="cT">
+ <div class="dlg">
+  <div class="dh"><span class="dic" style="--dc:#1595c9"><svg aria-hidden="true"><use href="#i-pen"/></svg></span><h2 id="cT">Манай асуулт</h2><span id="ccount" class="count"></span>
+   <button id="cClose" class="x" type="button" aria-label="Хаах"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="db">
+   <p class="dp mut">Өөрсдийнхөө асуултыг бичээд зөвхөн тэдгээрээр эсвэл бусад багцтай хольж тоглоорой. Асуулт энэ утсанд хадгалагдана.</p>
+   <p id="cShareNote" class="dp mut" hidden>Бичсэн асуулт тань шалгагдаад бусад бүлгийн тоглоомд ч гарч болно. Хүний нэр, утасны дугаар бүү бичээрэй.</p>
+   <form id="cform" autocomplete="off">
+    <p class="lbl">Ямар төрлийн карт вэ?</p>
+    <div id="ctypes" class="tchips"></div>
+    <div id="cTextWrap"><label for="cText" class="vh">Асуулт</label><textarea id="cText" maxlength="140" rows="3" enterkeyhint="done"></textarea><p id="cLeft" class="left"></p></div>
+    <div id="cAB" class="ab" hidden>
+     <label for="cA" class="vh">А сонголт</label><input id="cA" maxlength="60" placeholder="А: Ирээдүйгээ мэдэх">
+     <label for="cB" class="vh">Б сонголт</label><input id="cB" maxlength="60" placeholder="Б: Өнгөрснөө өөрчлөх">
+    </div>
+    <div class="frow">
+     <div id="clevel" class="seg" role="group" aria-label="Түвшин"><button type="button" data-cl="1" aria-pressed="true">Хөнгөн</button><button type="button" data-cl="2" aria-pressed="false">Гүн</button></div>
+     <button class="btn light add" type="submit"><svg aria-hidden="true"><use href="#i-plus"/></svg>Нэмэх</button>
+    </div>
+    <p id="cMsg" class="msg" aria-live="polite"></p>
+   </form>
+   <ul id="clist" class="clist"></ul>
+  </div>
+  <div class="df"><button id="cOnly" class="btn soft" type="button">Зөвхөн эдгээрээр тоглох</button><button id="cDone" class="btn light" type="button">Болсон</button></div>
+ </div>
+</dialog>
+
+<dialog id="shareDlg" aria-labelledby="sT">
+ <div class="dlg">
+  <div class="dh"><h2 id="sT">Тоглолтын дүн</h2><button id="sClose" class="x" type="button" aria-label="Хаах"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="db">
+   <div id="sWait" class="simg wait">Зураг бэлдэж байна…</div>
+   <img id="sImg" class="simg" alt="Тоглолтын дүнгийн зураг" hidden>
+   <p id="sMsg" class="msg" aria-live="polite"></p>
+  </div>
+  <div class="df"><button id="sSave" class="btn light" type="button" hidden><svg aria-hidden="true"><use href="#i-down"/></svg>Зургийг хадгалах</button><button id="sSend" class="btn cta" type="button" hidden><svg aria-hidden="true"><use href="#i-share"/></svg>Хуваалцах</button></div>
+ </div>
+</dialog>
+
+<script>
+{
+// Мөр бүр: <төрөл><түвшин> бичвэр. Аль нь вэ: «А | Б». Хурдан нэрлэ: r<түвшин> <секунд> бичвэр.
+// Түвшин: 1 Хөнгөн, 2 Гүн, 3 Халуун. {B} = өөр нэг тоглогчийн нэр (зөвхөн нэрийн тийн ялгалаар, нөхцөл залгахгүй).
+const DECKS = {
+ friends:{name:'Найзууд', note:'Үдэшлэг, найзуудын уулзалт', color:'#ea6a12', src:`
+q1 Хамгийн сүүлд юунд гэдэс хөштлөө инээсэн бэ?
+q1 Бага байхдаа юунаас хамгийн их айдаг байсан бэ?
+q1 Нэг өдөр өөр хүн болж болдог бол хэн болох вэ?
+q1 Гэнэт 10 сая төгрөг олбол эхлээд юунд зарцуулах вэ?
+q1 Хамгийн их харамсдаг худалдан авалт чинь юу вэ?
+q1 Багадаа том болоод хэн болно гэж боддог байсан бэ?
+q1 Энэ жил чамд тохиолдсон хамгийн сайхан зүйл юу вэ?
+q1 Нэг жил ажил хийхгүй, мөнгөний санаа зовохгүй бол юу хийх вэ?
+q1 Утсан дээрээ аль аппыг хамгийн их ашигладаг вэ? Өдөрт хэдэн цаг?
+q1 Хамгийн дуртай кино чинь юу вэ? Хэдэн удаа үзсэн бэ?
+q1 Амьдралынхаа нэг өдрийг дахин туулж болдог бол аль өдрийг сонгох вэ?
+q1 Насан туршдаа ганцхан хоол идэж болдог бол юу сонгох вэ?
+q1 Хамгийн сүүлд хэнд бэлэг өгсөн бэ? Юу өгсөн бэ?
+q1 Чамд хэлж байсан хамгийн сайхан магтаал юу вэ?
+q1 Хамгийн их очмоор байгаа улс чинь аль нь вэ? Яагаад?
+q1 Аль нэг кино, цувралын дүр болдог бол хэн болох вэ?
+q1 Нэрээ өөрөө сонгодог байсан бол ямар нэр сонгох байсан бэ?
+q1 Ямар ч хэрэггүй атлаа хаяж чаддаггүй зүйл чинь юу вэ?
+q1 Хүүхэд байхдаа хамгийн дуртай байсан тоглоом чинь юу вэ?
+q1 Хамгийн муу зүүдээ ярь.
+q1 Ямар авьяастай болмоор байна?
+q1 Сүүлийн нэг сард сурсан хамгийн сонирхолтой зүйл юу вэ?
+q1 Өглөө сэрээд хамгийн түрүүнд юу хийдэг вэ?
+q1 Хамгийн удаан хэдэн цаг унтаж байсан бэ?
+q1 Ямар дуу сонсохоороо заавал дагаж дуулдаг вэ?
+q1 Хамгийн сүүлд хэнтэй утсаар удаан ярьсан бэ?
+q1 Өөрийгөө 3 үгээр тодорхойл. Бусад нь зөвшөөрч байна уу?
+q1 Амьдралдаа хамгийн их ичсэн явдлаа ярь.
+q2 Хамгийн сүүлд хэзээ уйлсан бэ? Юунаас болсон бэ?
+q2 Хэнд ч хэлж байгаагүй нэг жижиг нууцаа хэлээч.
+q2 Энд байгаа хэн нэгэнтэй анх танилцахдаа юу гэж бодож байсан бэ?
+q2 Хамгийн сүүлд хэнд, юу гэж худлаа хэлсэн бэ?
+q2 Өөрийнхөө аль зангаас салмаар байна?
+q2 Хэнийг хамгийн их санаж байна?
+q2 Хэнээс уучлалт гуймаар байна? Яагаад?
+q2 Өөрийнхөө юугаар хамгийн их бахархдаг вэ?
+q2 Хамгийн сүүлд хэнтэй муудалцсан бэ? Юунаас болсон бэ?
+q2 Хамгийн дотны найзынхаа ямар зан чамд таалагддаггүй вэ?
+q2 10 жилийн өмнөх өөртөө нэг зөвлөгөө өгч болдог бол юу гэх вэ?
+q2 Амьдралаа өөрчилсөн нэг шийдвэрээ ярь.
+q2 Хамгийн их айдаг зүйл чинь юу вэ?
+q2 Хүнд хэлэхээс ичдэг ч чамд таалагддаг зүйл юу вэ?
+q2 Сүүлийн үед юунд хамгийн их санаа зовж байна?
+q2 Хэнд хамгийн их талархдаг вэ? Тэр хүн үүнийг мэддэг үү?
+q2 Энд байгаа хүмүүсээс хэнийг хамгийн удаан мэдэх вэ? Анх яаж танилцсан бэ?
+q2 Маргааш дэлхий сүйрэх гэж байгаа бол өнөөдрөө яаж өнгөрөөх вэ?
+q2 Юунд хамгийн их цаг үрдэг гэж боддог вэ?
+q2 Найзуудаас чинь хэн нь чамайг хамгийн сайн ойлгодог вэ?
+q2 Өнгөрсөн жилийнхээ аль мөчийг дахиж давтмааргүй байна?
+q2 Яг одоо юу чамайг хамгийн их баярлуулах вэ?
+q2 Хэзээ хамгийн их ганцаарддаг вэ?
+q2 Хүмүүс чиний тухай хамгийн их андуурдаг зүйл юу вэ?
+q2 Хэзээ хамгийн их зориг гаргаж байсан бэ?
+q2 Сүүлийн 5 жилд хамгийн их өөрчлөгдсөн зан чинь юу вэ?
+q2 Хамгийн сүүлд хэнд «чи зөв байсан» гэж хэлсэн бэ?
+q2 Ямар зүйлд одоо ч итгэдэг ч хүнд хэлэхээс эвгүйрхдэг вэ?
+q2 Хамгийн их хэрэгтэй байсан үед чинь хэн хажууд чинь байсан бэ?
+q2 Өнгөрснөөсөө нэг зүйлийг өөрчилж болдог бол юуг өөрчлөх вэ?
+w1 Хэн нь хамгийн түрүүнд гэрлэх вэ?
+w1 Хэн нь хамгийн түрүүнд баяжих вэ?
+w1 Хэн нь уулзалтад үргэлж хоцордог вэ?
+w1 Хэн нь мөнгөө хамгийн хурдан үрдэг вэ?
+w1 Хэн нь хамгийн түрүүнд алдартай болох вэ?
+w1 Хэн нь утаснаасаа салж чаддаггүй вэ?
+w1 Хэн нь гадаадад очоод буцаж ирэхгүй вэ?
+w1 Хэн нь 80 насандаа ч үдэшлэгт явж байх вэ?
+w1 Хэн нь дэлгүүрт хамгийн уддаг вэ?
+w1 Хэн нь кино үзээд хамгийн амархан уйлдаг вэ?
+w1 Хэн нь өглөө хамгийн хэцүү босдог вэ?
+w1 Хэн нь хамгийн хөгжилтэй вэ?
+w1 Зомби гарвал хэн нь хамгийн түрүүнд үхэх вэ?
+w1 Хэн нь хамгийн муу жолооч вэ?
+w1 Хэн нь хамгийн сайн бүжиглэдэг вэ?
+w1 Хэн нь хамгийн их хоол захиалдаг вэ?
+w1 Хэн нь эзгүй арал дээр хамгийн удаан амьд үлдэх вэ?
+w1 Хэн нь нэг селфиг 10 удаа авдаг вэ?
+w1 Хэн нь үдэшлэг дээр хамгийн түрүүнд унтчихдаг вэ?
+w1 Хэн нь караоке дээр микрофоноо хэнд ч өгдөггүй вэ?
+w1 Хэн нь хамгийн олон удаа түлхүүрээ гээсэн бэ?
+w1 Хэн нь хамгийн олон тэжээвэр амьтантай болох вэ?
+w1 Хэн нь шинэ хүнтэй хамгийн хурдан найз болдог вэ?
+w1 Хэн нь найзуудын чатыг хамгийн хөгжилтэй болгодог вэ?
+w1 Хэн нь тоглоомонд хожигдохоороо хамгийн их гомдодог вэ?
+w1 Хэн нь «таван минутад очлоо» гээд нэг цагийн дараа ирдэг вэ?
+w2 Хэн нь хамгийн сайн худал хэлдэг вэ?
+w2 Хэн нь нууц хадгалж чаддаггүй вэ?
+w2 Хэн нь хамгийн сайн нууц хадгалдаг вэ?
+w2 Хэн нь хамгийн сайн зөвлөгөө өгдөг вэ?
+w2 Хэн нь алдаагаа хүлээн зөвшөөрдөггүй вэ?
+w2 Хэн нь хэцүү үед хамгийн түрүүнд залгадаг вэ?
+w2 Хэн нь хамгийн зөрүүд вэ?
+w2 Хэн нь хамгийн шударга вэ?
+w2 Хэн нь хамгийн түрүүнд хүүхэдтэй болох вэ?
+w2 Хэн нь EX-дээ хамгийн түрүүнд бичих вэ?
+a1 Нэг жил утасгүй байх | Нэг жил найзуудтайгаа уулзахгүй байх
+a1 Үргэлж 10 минут хоцрох | Үргэлж 30 минут эрт очих
+a1 Хүний бодлыг уншдаг болох | Үл үзэгдэх чадвартай болох
+a1 Насан туршдаа өвөлгүй амьдрах | Насан туршдаа зунгүй амьдрах
+a1 Насан туршдаа өдөр бүр бууз идэх | Насан туршдаа хэзээ ч бууз идэхгүй байх
+a1 10 жилийн өмнө рүү буцах | 10 жилийн дараа руу очих
+a1 Хотод том байртай байх | Хөдөө том байшинтай байх
+a1 Хэзээ ч ядрахгүй байх | Хэзээ ч өлсөхгүй байх
+a1 Насаараа нэг л ажил хийх | Жил бүр ажлаа солих
+a1 Нэг сар интернэтгүй байх | Нэг сар халуун усгүй байх
+a1 Бүх хэлээр ярьдаг болох | Бүх хөгжмийн зэмсэг тоглодог болох
+a1 Далайн эрэг дээр амрах | Уулын баазад амрах
+a1 Өглөө бүр 5 цагт босох | Шөнө бүр 2 цагт унтах
+a1 Хувийн жолоочтой болох | Хувийн тогоочтой болох
+a1 Насан туршдаа ганц дуу сонсох | Насан туршдаа хөгжим сонсохгүй байх
+a1 Сансарт нисэх | Далайн ёроол руу шумбах
+a1 Ухаалаг утасгүй амьдрах | Машингүй амьдрах
+a1 Өөрийнхөө тухай кино үзэх | Өөрийнхөө тухай ном унших
+a1 Цагийн машинтай болох | Хүссэн газраа агшин зуур очдог болох
+a1 Хамгийн сүүлийн загварын утас үнэгүй авах | Нэг жилийн хоолоо үнэгүй идэх
+a1 Нэг өдөр ерөнхийлөгч болох | Нэг өдөр алдартай дуучин болох
+a1 Амралтаараа ганцаараа аялах | Амралтаараа найзуудтайгаа гэртээ байх
+a1 Кинонд гол дүр бүтээх | Кино найруулах
+a2 Бүгд цалинг чинь мэддэг байх | Бүгд утсан дээрх зургуудыг чинь үзсэн байх
+a2 Алдартай боловч ядуу байх | Баян боловч хэн ч танихгүй байх
+a2 Нэг дотны найзтай байх | 20 энгийн найзтай байх
+a2 Ирээдүйгээ мэдэх | Өнгөрснөө өөрчлөх
+a2 Үнэнийг хэлж гомдоох | Худлаа хэлж баярлуулах
+a2 Хамгийн том нууцаа нэг найздаа хэлэх | Нууцаа насаараа ганцаараа тээх
+a2 Хүмүүс чамайг ухаантай гэж бодох | Хүмүүс чамайг сайхан сэтгэлтэй гэж бодох
+a2 Насан туршдаа нэг хотод амьдрах | 2 жил тутам өөр улсад нүүх
+n1 Бусдын хоолыг асуулгүй идэж байсан хүн гараа өргө.
+n1 Автобусанд унтаад буудлаа өнгөрөөж байсан хүн гараа өргө.
+n1 Мессежээ буруу хүн рүү явуулж байсан хүн гараа өргө.
+n1 Дотны хүнийхээ төрсөн өдрийг мартаж байсан хүн гараа өргө.
+n1 Авсан бэлгээ өөр хүнд дахин бэлэглэж байсан хүн гараа өргө.
+n1 Кино үзээд уйлж байсан хүн гараа өргө.
+n1 Дуудлагыг харсаар байж зориуд аваагүй хүн гараа өргө.
+n1 Хүний нэрийг мартчихаад асууж зүрхлээгүй байсан хүн гараа өргө.
+n1 Онгоцонд хоцорч байсан хүн гараа өргө.
+n1 Танихгүй хүнийг таньдаг хүнтэйгээ андуурч даллаж байсан хүн гараа өргө.
+n1 Утсаа гартаа бариад хайж байсан хүн гараа өргө.
+n1 Шөнө дунд босоод хоол идэж байсан хүн гараа өргө.
+n1 Дуртай цувралаа нэг шөнийн дотор үзэж дуусгаж байсан хүн гараа өргө.
+n1 Ном худалдаж аваад уншаагүй хүн гараа өргө.
+n1 Татах ёстой хаалгыг түлхэж байсан хүн гараа өргө.
+n1 Шинэ жилийн амлалтаа нэг сар ч барьж чадаагүй хүн гараа өргө.
+n1 Хүний яриаг сонсоогүй атлаа «тийм шүү» гэж толгой дохиж байсан хүн гараа өргө.
+n1 Хоолныхоо зургийг авахын тулд бусдыг хүлээлгэж байсан хүн гараа өргө.
+n1 Цагаан сараар 30-аас олон бууз идэж байсан хүн гараа өргө.
+n2 Ажлаасаа өвчтэй гэж худлаа хэлээд тасарч байсан хүн гараа өргө.
+n2 EX-ийнхээ фэйсбүүкийг шөнө ухаж үзэж байсан хүн гараа өргө.
+n2 Шалгалтад хуулж байсан хүн гараа өргө.
+n2 Муудалцаад дараа нь өөрөө буруу байснаа ойлгож байсан хүн гараа өргө.
+n2 Найзынхаа нууцыг өөр хүнд хэлж байсан хүн гараа өргө.
+n2 Хэн нэгнийг блоклож байсан хүн гараа өргө.
+n2 Төрсөн өдрөө ганцаараа өнгөрөөж байсан хүн гараа өргө.
+n2 Хүнд хэлэх үгээ толины өмнө давтаж байсан хүн гараа өргө.
+d1 Баруун талд суугаа хүний хоолойг дуурайж нэг өгүүлбэр хэл.
+d1 Энд байгаа хүн бүрт нэг магтаал хэл.
+d1 Дуртай дуугаа 15 секунд дуул.
+d1 Дараагийн 2 тойрогт зөвхөн шивнэж ярь.
+d1 Бүгдийг инээлгэх хошигнол ярь.
+d1 Нэг минут зөвхөн англиар ярь.
+d1 Утсан дээрх хамгийн инээдтэй зургаа олж үзүүл.
+d1 30 секунд робот шиг хөдөл.
+d1 Нэг кино сонгоод үггүйгээр дүрслэн үзүүл. Бусад нь таана.
+d1 Хажууд суугаа хүнтэйгээ 10 секунд нүд рүү нь харж инээлгүй суу.
+d1 Дуртай амьтнаа дуурай. Бусад нь таана.
+d1 Нэг минут «тийм», «үгүй» гэж хэлэлгүйгээр бусдын асуултад хариул.
+d1 Энд байгаа нэг хүнийг 20 секунд дуурай. Бусад нь хэн болохыг таана.
+d1 5 секундэд 5 амьтны нэр хэл.
+d1 Хамгийн сүүлд илгээсэн эможигоо нүүрээрээ дуурай.
+d1 Хамгийн сүүлд үзсэн киноныхоо түүхийг 20 секундэд ярь.
+d1 Ширээн дээрх нэг зүйлийг сонгоод 30 секунд сурталчил.
+d2 Утсан дээрх хамгийн сүүлийн зургаа бүгдэд үзүүл.
+d2 Ээж эсвэл аав руугаа «Хайртай шүү» гэж мессеж бич.
+d2 Хамгийн сүүлд бичсэн мессежээ чангаар унш. Хэнд бичсэнийг хэлэхгүй байж болно.
+d2 Хамгийн сүүлд фэйсбүүк, инстаграмд тавьсан зургаа үзүүл.
+d2 Энд байгаа нэг хүнд яагаад талархдагаа хэл.
+q1 {B} ерөнхийлөгч болбол хамгийн түрүүнд юу хийх вэ?
+q1 {B} кинонд тоглобол ямар дүр бүтээх вэ?
+q1 {B} амьтан байсан бол ямар амьтан байх вэ? Яагаад?
+q1 Чи {B} хоёр нэг өдөр амьдралаа солибол хэн нь илүү зовох вэ?
+q1 3 жилийн дараа {B} юу хийж байх бол?
+q2 {B} чамд хэлсэн ямар үгийг одоо ч санаж явдаг вэ?
+q2 {B} анх танилцахад ямар сэтгэгдэл төрүүлсэн бэ?
+q2 {B} ямар зангаараа чамд хамгийн их таалагддаг вэ?
+q2 {B} мэдэхгүй байгаа чиний нэг жижиг нууц юу вэ? Одоо хэл.
+d1 {B} шиг ярьж нэг өгүүлбэр хэл. Бусад нь үнэлнэ.
+d1 {B} чамд нэг асуулт асууна. Шударга хариул.
+d1 {B} нэг дуу сонгоно. Чи түүнийг 10 секунд дуул.
+d2 {B} чиний утаснаас нэг зураг сонгоод бүгдэд үзүүлнэ.
+a1 {B} ерөнхийлөгч болох | {B} алдартай дуучин болох
+r1 10 Монголын 5 аймгийн нэр хэл.
+r1 10 «Б» үсгээр эхэлсэн 5 хоолны нэр хэл.
+r1 10 5 монгол дуучны нэр хэл.
+r1 10 Ногоон өнгөтэй 5 зүйл нэрлэ.
+r1 10 Хүүхэлдэйн киноны 5 баатар нэрлэ.
+r1 15 Гадаадын 6 хотын нэр хэл.
+r1 10 Гал тогоонд байдаг 6 зүйл нэрлэ.
+r1 10 Монголын 4 уулын нэр хэл.
+r1 10 Спортын 5 төрөл нэрлэ.
+r1 10 «Х» үсгээр эхэлсэн 5 амьтан нэрлэ.
+r1 10 Утсан дээрх 5 аппыг харалгүйгээр хэл.
+r1 10 3 өөр хэлээр «баярлалаа» гэж хэл.
+r1 15 5 монгол киноны нэр хэл.
+r1 15 {B} 3 үг хэлнэ. Чи тэр 3 үгээр нэг өгүүлбэр зохио.
+r2 15 Энд байгаа хүн бүрийн нэг сайн талыг хэл.
+r2 15 Өөрийнхөө 3 муу зуршлыг хэл.
+r2 15 Энэ жил гаргасан 3 алдаагаа хэл.
+`},
+ work:{name:'Хамт олон', note:'Ажлын баг, байгууллагын арга хэмжээ', color:'#3b67f5', src:`
+q1 Анхны ажлынхаа анхны өдрийг санаж байна уу? Ямар байсан бэ?
+q1 Энд хэн ч мэдэхгүй ямар авьяас чамд бий вэ?
+q1 Энэ ажилд ороогүй бол одоо юу хийж байх байсан бэ?
+q1 Багадаа ямар ажил хийнэ гэж мөрөөддөг байсан бэ?
+q1 Ажил дээр тохиолдсон хамгийн инээдтэй явдлаа ярь.
+q1 Амралтын өдрөө хамгийн сайхан өнгөрөөх арга чинь юу вэ?
+q1 Анхны цалингаараа юу авсан бэ?
+q1 Ажил руугаа явахдаа юу сонсдог вэ?
+q1 Ажлын өдрийн аль цагт хамгийн их дуртай вэ? Яагаад?
+q1 Ажлын ширээн дээр чинь заавал байдаг зүйл юу вэ?
+q1 Хамгийн дуртай үдийн хоол чинь юу вэ?
+q1 Анх мөнгө олсон ажил чинь юу байсан бэ?
+q1 Ажлын бус цагаар юунд хамгийн их цаг гаргадаг вэ?
+q1 Нэг өдөр өөр хэлтэст ажиллаж болдог бол аль хэлтсийг сонгох вэ?
+q1 Ажлын ярилцлага дээр тохиолдсон хамгийн сонин явдлаа ярь.
+q1 Ажилдаа хамгийн их хэрэглэдэг апп, хэрэгсэл чинь юу вэ?
+q1 Компанийн дараагийн арга хэмжээг хаана хийвэл гоё вэ?
+q2 Ажил дээрээ гаргасан хамгийн том алдаагаа ярь.
+q2 5 жилийн дараа өөрийгөө хаана, юу хийж байхаар төсөөлж байна?
+q2 Энэ багийн хэний ямар чадварыг авмаар байна?
+q2 Ажилдаа юунаас хамгийн их урам авдаг вэ?
+q2 Хамгийн сайн дарга чинь хэн байсан бэ? Юугаараа сайн байсан бэ?
+q2 Энэ жил ажил дээрээ хамгийн их бахархсан мөч чинь юу вэ?
+q2 Хэцүү өдрийн дараа юу хийж сэргэдэг вэ?
+q2 Ажлаасаа авсан хамгийн чухал сургамж юу вэ?
+q2 Шинээр ажилд орж буй хүнд ямар зөвлөгөө өгөх вэ?
+q2 Багийнхаа хэнд талархаж байгаагаа хараахан хэлж амжаагүй вэ?
+q2 Энэ багт ирээд юу нь чамайг хамгийн их гайхшруулсан бэ?
+w1 Хэн нь хурлын үеэр хамгийн их нойрмоглодог вэ?
+w1 Хэн нь хамгийн амттай хоол хийдэг вэ?
+w1 Хэн нь хамгийн эрт ирж, хамгийн орой явдаг вэ?
+w1 Хэн нь оффисын мэдээг хамгийн түрүүнд мэддэг вэ?
+w1 Хэн нь хамгийн сайн илтгэл тавьдаг вэ?
+w1 Хэн нь үдийн хоолыг хамгийн их хүлээдэг вэ?
+w1 Хэн нь хамгийн сайн зохион байгуулагч вэ?
+w1 Хэн нь ажлын чатад хамгийн их бичдэг вэ?
+w1 Хэн нь компьютерийн асуудлыг хамгийн хурдан засдаг вэ?
+w1 Хэн нь хамгийн олон аяга кофе уудаг вэ?
+w1 Хэн нь ажлын арга хэмжээн дээр хамгийн түрүүнд бүжиглэдэг вэ?
+w1 Хэн нь ажлын ширээгээ хамгийн цэвэрхэн байлгадаг вэ?
+w1 Хэн нь компьютер дээрээ хамгийн олон цонх нээлттэй байлгадаг вэ?
+w1 Хэн нь ямар ч ажлыг хамгийн хөгжилтэй болгодог вэ?
+w1 Хэн нь хамгийн сайн санаа гаргадаг вэ?
+w1 Хэн нь амралтаараа хамгийн хол аялдаг вэ?
+w1 Хэн нь «нэг минут» гээд нэг цаг ярьдаг вэ?
+w2 Хэн нь нэг өдөр захирал болох вэ?
+w2 Хэн нь хэцүү үед хамгийн тайван байдаг вэ?
+w2 Хэн нь бусдыг хамгийн сайн сонсдог вэ?
+w2 Хэн нь шинэ ажилтанд хамгийн их тусалдаг вэ?
+w2 Хэн нь ачаалал ихтэй үед ч инээсээр байдаг вэ?
+a1 Долоо хоногт 4 өдөр, өдөрт 10 цаг ажиллах | Долоо хоногт 5 өдөр, өдөрт 8 цаг ажиллах
+a1 Гэрээсээ ажиллах | Оффист ажиллах
+a1 Өглөө 6 цагаас ажиллах | Орой 10 цаг хүртэл ажиллах
+a1 Бүх хурал 15 минут байх | Бүх и-мэйл гуравхан өгүүлбэр байх
+a1 Өдөр бүр үдийн хоол үнэгүй байх | Сар бүр нэг өдөр нэмж амрах
+a1 Нээлттэй оффист суух | Ганцаараа өрөөнд суух
+a1 Багаараа хөдөө аялах | Багаараа гадаадад аялах
+a1 Өглөө бүр 9 цагт хуралдах | Орой бүр 6 цагт хуралдах
+a1 Ажилдаа дугуйгаар ирэх | Ажилдаа явганаар ирэх
+a1 Бүх хурлыг гадаа хийх | Бүх хурлыг зогсож хийх
+a1 Цонхны дэргэд суух | Кофены машины дэргэд суух
+a2 Цалин 20% нэмэгдэх | Амралт 2 долоо хоногоор нэмэгдэх
+a2 Ухаантай боловч ааш муутай дарга | Сайхан сэтгэлтэй боловч юу ч мэдэхгүй дарга
+a2 Том компанид жижиг үүрэгтэй ажиллах | Жижиг компанид том үүрэгтэй ажиллах
+a2 Бусдыг удирдах | Ганцаараа ажиллах
+n1 Онлайн хурлын үеэр камераа унтраагаад өөр юм хийж байсан хүн гараа өргө.
+n1 Ажил дээрээ унтаж байсан хүн гараа өргө.
+n1 И-мэйлээ буруу хүн рүү явуулж байсан хүн гараа өргө.
+n1 Дарга ирэхэд дэлгэцээ сольж байсан хүн гараа өргө.
+n1 Хуралд хоцроод «түгжрэлд орчихлоо» гэж шалтаглаж байсан хүн гараа өргө.
+n1 Хурал дээр юу яриад байгааг ойлгоогүй атлаа толгой дохиж байсан хүн гараа өргө.
+n1 Онлайн хурал дээр микрофоноо унтраахаа мартаж байсан хүн гараа өргө.
+n1 Ажлын эхний өдрөө оффисдоо төөрч байсан хүн гараа өргө.
+n1 Хөргөгчинд байсан өөр хүний хоолыг андуурч идэж байсан хүн гараа өргө.
+n1 Амралтын өдөр ажлын и-мэйлд хариулж байсан хүн гараа өргө.
+n1 Ажлын чатад буруу групп руу бичиж байсан хүн гараа өргө.
+n1 Илтгэлээ хурлын өмнөх шөнө дуусгаж байсан хүн гараа өргө.
+n1 Нэг өдөр 5-аас олон хуралд сууж байсан хүн гараа өргө.
+d1 Багийн нэг гишүүнийг 20 секунд дуурай. Бусад нь хэн болохыг таана.
+d1 Энэ багийг нэг үгээр тодорхойл.
+d1 Компанидаа шинэ уриа зохиож хэл.
+d1 Өнөөдрийн хамгийн сайн мөчөө 30 секундэд ярь.
+d1 Өөрийнхөө ажлыг үггүйгээр үзүүл. Бусад нь таана.
+d1 Компанийн бүтээгдэхүүн, үйлчилгээг 20 секундэд сурталчил.
+d1 Маргаашийн ажлын төлөвлөгөөг мэдээний хөтлөгч шиг уншиж өг.
+d1 Манай багийн тухай 2 мөр шүлэг зохио.
+d1 Дараагийн 3 тойрогт хүн бүрийг «эрхэм хүндэт» гэж дууд.
+d2 Баруун талд суугаа хүний сайн талыг 3 үгээр хэл.
+d2 Энд байгаа нэг хүнд энэ жил тусалсанд нь талархал хэл.
+q1 {B} өөр мэргэжилтэй байсан бол юу хийж байх байсан бэ?
+q1 {B} нэг өдөр захирал болбол хамгийн түрүүнд юуг өөрчлөх вэ?
+q2 {B} энэ жил чамд яаж тусалсан бэ?
+d1 {B} шиг хурал удирдаж үзүүл.
+d1 {B} чамд ажлын тухай нэг асуулт асууна. Шударга хариул.
+d2 Чи {B} хоёр бие биедээ нэг магтаал хэл.
+r1 10 Ажлын ширээн дээр байдаг 6 зүйл нэрлэ.
+r1 10 Монголын 5 банкны нэр хэл.
+r1 10 Компьютерийн 4 товчлолын командыг хэл. Жишээ нь Ctrl+C.
+r1 10 Оффист байдаг 5 цахилгаан хэрэгсэл нэрлэ.
+r1 10 Монголын 5 том компанийн нэр хэл.
+r1 10 Хурал дээр хамгийн их давтагддаг 3 үгийг хэл.
+r1 15 Хамт ажилладаг 3 хүний дуртай хоолыг хэл.
+r2 15 Энэ жил манай багийн гаргасан 3 амжилтыг хэл.
+r2 15 Энэ багт ажиллах дуртай 3 шалтгаанаа хэл.
+`},
+ couple:{name:'Хос', note:'Хосууд, хосуудын уулзалт', color:'#e23d7f', src:`
+q1 Хайртай хүнтэйгээ анх хэрхэн танилцсанаа ярь.
+q1 Хамгийн гоё болзоо чинь хаана, ямар байсан бэ?
+q1 Хайртай хүнийхээ хамгийн хөөрхөн зуршил юу вэ?
+q1 Хамтдаа заавал очмоор байгаа газар хаана вэ?
+q1 Хайртай хүний чинь чамд зориулж хийсэн хамгийн романтик зүйл юу вэ?
+q1 Хайртай хүнээ анх харахад юу нь хамгийн түрүүнд анхаарлыг чинь татсан бэ?
+q1 Хамтдаа үзсэн хамгийн дуртай кино чинь юу вэ?
+q1 Хайртай хүнийхээ хийдэг хоолноос аль нь хамгийн их таалагддаг вэ?
+q1 Та хоёрт «манай дуу» гэж нэрлэдэг дуу бий юү?
+q1 Анхны болзоондоо юу өмссөнөө санаж байна уу?
+q1 Хайртай хүнээ хамгийн түрүүнд хэнд танилцуулсан бэ?
+q1 Хамтдаа хийсэн хамгийн инээдтэй зүйл юу вэ?
+q1 Хайртай хүнийхээ дуртай өнгийг хэл. Тэр зөв гэж байна уу?
+q1 Та хоёрын анхны хамтын зураг хаана авагдсан бэ?
+q1 Хамтдаа хоол хийвэл хэн нь тогооч, хэн нь туслах вэ?
+q1 Мөрөөдлийн амралтаа хамтдаа хаана өнгөрөөх вэ?
+q1 Хайртай хүнийхээ гэр бүлтэй анх уулзахад юу болсон бэ?
+q2 Хайртай хүнийхээ аль зан чамайг хамгийн их уурлуулдаг вэ?
+q2 Хайртай хүндээ хэлж амжаагүй нэг зүйлээ одоо хэл.
+q2 Хамгийн сүүлд хэзээ атаархсан бэ?
+q2 10 жилийн дараа та хоёр хаана, юу хийж байна гэж бодож байна?
+q2 Муудалцсаны дараа эвлэрэх хамгийн сайн арга юу вэ?
+q2 Хайртай хүнээсээ сурсан хамгийн чухал зүйл юу вэ?
+q2 Хайртай хүнтэйгээ хамт байхдаа хамгийн их аз жаргалтай байсан мөчөө ярь.
+q2 Хайртай хүн чинь чиний юуг хэн хүнээс илүү сайн ойлгодог вэ?
+q2 Харилцааны тань хамгийн хэцүү үе хэзээ байсан бэ? Яаж давсан бэ?
+q2 Хайртай хүнтэйгээ ямар зүйлийг илүү олон удаа хиймээр байна?
+q2 Ямар үед хайртай хүнээ хамгийн их санадаг вэ?
+q2 Хайртай хүнийхээ хэлсэн ямар үгийг хэзээ ч мартахгүй вэ?
+q2 Харилцаандаа юуг илүү сайжруулмаар байна?
+q2 Хайртай хүнтэйгээ уулзаагүй бол одоо амьдрал чинь ямар байх байсан бэ?
+q2 Хайртай хүн чинь чамд хамгийн их тусалсан үеийг ярь.
+w1 Хэн нь хамгийн романтик вэ?
+w1 Муудалцсаны дараа хэн нь түрүүлж уучлал гуйдаг вэ?
+w1 Хэн нь ойн баяраа мартах вэ?
+w1 Хэн нь хамгийн их селфи хийдэг вэ?
+w1 Хэн нь хамгийн гоё бэлэг өгдөг вэ?
+w1 Хэн нь гарахын өмнө хамгийн удаан бэлддэг вэ?
+w1 Хэн нь кино сонгоход хамгийн удаан шийддэг вэ?
+w1 Хэн нь «юу ч болно» гэчихээд дараа нь гомдоллодог вэ?
+w1 Хэн нь хамгийн сайн хоол хийдэг вэ?
+w1 Хэн нь хамгийн их мөнгө үрдэг вэ?
+w1 Хэн нь шөнө хөнжил хамгийн их булаадаг вэ?
+w1 Хэн нь аялалд хамгийн олон юм авч явдаг вэ?
+w1 Хэн нь хамгийн их утсаа хардаг вэ?
+w2 Хэн нь хамгийн хардуу вэ?
+w2 Хэн нь хамгийн хурдан уурлаад, хамгийн хурдан мартдаг вэ?
+w2 Хэн нь гунигтай үед хамгийн сайн тайвшруулдаг вэ?
+a1 Гэртээ хоол хийж идэх | Ресторанд хооллох
+a1 Хамтдаа аялах | Гэртээ хамтдаа кино үзэх
+a1 Гэнэтийн бэлэг авах | Өөрөө сонгосон бэлэг авах
+a1 Хайрын захидал авах | Өөрт чинь зориулсан дуу сонсох
+a1 Өглөөний цайгаа орондоо уух | Оройн хоолоо лаа асаан идэх
+a1 Хамтдаа шинэ хобби эхлэх | Тус бүрдээ өөрийн хоббитой байх
+a1 Ууланд амрах | Далайн эрэгт амрах
+a1 Хамтдаа бүжиглэж сурах | Хамтдаа хоол хийж сурах
+a1 Нохой тэжээх | Муур тэжээх
+a1 Ойн баяраа хоёулхнаа тэмдэглэх | Ойн баяраа найзуудтайгаа тэмдэглэх
+a1 Хамтдаа өглөө гүйх | Хамтдаа орой алхах
+a1 Цагаан сараар бүх айлаар орох | Цагаан сараар хоёулхнаа аялах
+a2 Бүх нууцаа хуваалцах | Жаахан нууцлаг үлдэх
+a2 Өдөр бүр мессеж бичих | Долоо хоногт нэг удаа уулзах
+a2 Муудалцаад тэр даруй ярилцах | Нэг шөнө тайвшраад маргааш нь ярилцах
+n1 Болзоонд хоцорч байсан хүн гараа өргө.
+n1 «Уурлаагүй» гэж хэлчихээд уурлаж байсан хүн гараа өргө.
+n1 Хайртай хүнийхээ хийсэн хоолыг амттай гэж худлаа хэлж байсан хүн гараа өргө.
+n1 Ойн баяраа мартаж байсан хүн гараа өргө.
+n1 Хайртай хүнтэйгээ ижил хувцас өмсөж байсан хүн гараа өргө.
+n1 Хайртай хүнийхээ дуртай цувралыг зөвхөн түүний төлөө үзэж байсан хүн гараа өргө.
+n1 Анхны болзоон дээрээ гэнэт ичиж дуугүй болсон хүн гараа өргө.
+n1 Гэнэтийн бэлэг бэлдээд нууцаа өөрөө задалчихсан хүн гараа өргө.
+n1 Хайртай хүнийхээ хувцсыг өмсөж байсан хүн гараа өргө.
+n1 Хайртай хүндээ хоч өгсөн хүн гараа өргө.
+n2 Хайртай хүнийхээ утсыг нууцаар үзэж байсан хүн гараа өргө.
+n2 Хайртай хүнтэйгээ муудалцаад нэг өдөр ярилцахгүй байсан хүн гараа өргө.
+n2 Хайртай хүнийхээ мессежид зориуд оройтож хариулж байсан хүн гараа өргө.
+d1 Хайртай хүндээ 30 секунд магтаал хэл.
+d1 Хайртай хүнтэйгээ анх танилцсан мөчөө жүжиглэж үзүүл.
+d1 Хайртай хүнийхээ дуртай дууг аялж өг.
+d1 Хайртай хүнийхээ нэг зуршлыг дуурай.
+d1 Хайртай хүнийхээ гарыг 30 секунд үг хэлэлгүй барь.
+d1 Утсан дээрээс хамтын хамгийн гоё зургаа олж бүгдэд үзүүл.
+d1 Хайртай хүнтэйгээ 20 секунд удаан бүжиг бүжиглэ.
+d1 Хайртай хүнийхээ нүд рүү 10 секунд инээлгүй хар.
+d2 Хайртай хүндээ яг одоо мессеж бичээд бүгдэд уншиж өг.
+d2 Хайртай хүндээ талархдаг 3 шалтгаанаа хэл.
+r1 10 Хайртай хүнийхээ дуртай 3 хоолыг хэл.
+r1 15 Хамтдаа очсон 5 газрын нэр хэл.
+r1 10 Хайртай хүнийхээ 3 найзын нэрийг хэл.
+r1 10 Хамтдаа үзсэн 3 киноны нэр хэл.
+r1 10 Хайртай хүнийхээ дуртай 3 дууг хэл.
+r1 15 Хайртай хүнийхээ төрсөн өдөр, гутлын хэмжээ, дуртай өнгийг хэл.
+r2 15 Хайртай хүнийхээ 3 сайн чанарыг хэл.
+r2 15 Хайртай хүн чинь чамайг инээлгэдэг 3 зүйлийг хэл.
+`},
+ family:{name:'Гэр бүл', note:'Хүүхэдтэйгээ хамт тоглож болно', color:'#0c9e86', src:`
+q1 Бага байхдаа хийсэн хамгийн дэггүй зүйлээ ярь.
+q1 Хамгийн дуртай хоол чинь юу вэ? Хэн хамгийн амттай хийдэг вэ?
+q1 Амьтан болдог бол ямар амьтан болох вэ? Яагаад?
+q1 Энэ жил шинээр юу сурсан бэ?
+q1 Гэр бүлээсээ хэнтэй хамгийн адилхан вэ?
+q1 Хамгийн дуртай баяр чинь аль нь вэ? Яагаад?
+q1 Ид шидтэй болбол юу хийх вэ?
+q1 Сургуульд хамгийн дуртай хичээл чинь юу вэ? Томчууд бол юу байсан бэ?
+q1 Хамгийн дуртай хүүхэлдэйн кино чинь юу вэ?
+q1 Нэг өдөр багш болдог бол ямар хичээл заах вэ?
+q1 Шинэ амьтан зохиож болдог бол ямар амьтан зохиох вэ?
+q1 Хамгийн дуртай тоглоом чинь юу вэ?
+q1 Хөдөө очихоор юу хийх хамгийн дуртай вэ?
+q1 Зун юу хийх хамгийн дуртай вэ?
+q1 Супер баатар болбол ямар чадвартай байх вэ?
+q1 Өглөөний цайндаа юу идэх хамгийн дуртай вэ?
+q1 Хамгийн сүүлд юунд их инээсэн бэ?
+q1 Нэг өдөр гэрийн эзэн болдог бол ямар дүрэм тогтоох вэ?
+q1 Дэлхийн аль ч газар очиж болдог бол хаашаа явах вэ?
+q1 Найзтайгаа хамт хийсэн хамгийн гоё зүйл юу вэ?
+q1 Хамгийн сүүлд зүүдэлсэн зүүдээ ярь.
+q1 Аав ээж чинь бага байхдаа ямар хүүхэд байсан гэж бодож байна?
+q2 Гэр бүлийнхээ хамгийн сайхан дурсамжийг ярь.
+q2 Өвөө эмээгээсээ сурсан хамгийн чухал зүйл юу вэ?
+q2 Том болоод ямар хүн болмоор байна? Томчууд бол багадаа юу болно гэж мөрөөддөг байсан бэ?
+q2 Ямар үед хамгийн зоригтой байсан бэ?
+q2 Гэр бүлийнхээ хэнд хамгийн их талархдаг вэ? Яагаад?
+q2 Юунаас болж гунигладаг вэ? Юунд баярладаг вэ?
+q2 Гэр бүлдээ ямар шинэ уламжлал эхлүүлмээр байна?
+w1 Хэн нь хамгийн удаан унтдаг вэ?
+w1 Хэн нь хамгийн амттай хоол хийдэг вэ?
+w1 Хэн нь хамгийн их инээдэг вэ?
+w1 Хэн нь зурагтын удирдлагыг хэнд ч өгдөггүй вэ?
+w1 Хэн нь хамгийн их чихэр иддэг вэ?
+w1 Хэн нь хамгийн их санаа зовдог вэ?
+w1 Хэн нь нууц хамгийн сайн хадгалдаг вэ?
+w1 Хэн нь хамгийн чанга дуулдаг вэ?
+w1 Хэн нь хамгийн түрүүнд сэрдэг вэ?
+w1 Хэн нь хамгийн олон асуулт асуудаг вэ?
+w1 Хэн нь тоглоомонд хамгийн их хождог вэ?
+w1 Хэн нь хамгийн сайн үлгэр ярьдаг вэ?
+w1 Хэн нь хамгийн хурдан гүйдэг вэ?
+w1 Хэн нь өрөөгөө хамгийн цэвэрхэн байлгадаг вэ?
+w1 Хэн нь хамгийн сайн зурдаг вэ?
+w1 Хэн нь хамгийн их тэвэрдэг вэ?
+w1 Хэн нь юмаа хамгийн их гээдэг вэ?
+w1 Хэн нь хамгийн инээдтэй царай гаргадаг вэ?
+a1 Нисдэг болох | Усан дор амьсгалдаг болох
+a1 Үргэлж зун байх | Үргэлж өвөл байх
+a1 Нохой тэжээх | Муур тэжээх
+a1 Хөдөө зусланд амрах | Далайн эрэг дээр амрах
+a1 Үлэг гүрвэл харах | Сансарт нисэх
+a1 Өдөр бүр зайрмаг идэх | Өдөр бүр пицца идэх
+a1 Амьтадтай ярьдаг болох | Хүссэн хэлээрээ ярьдаг болох
+a1 Аварга том болох | Шоргоолж шиг жижиг болох
+a1 Мод дээр байшинтай болох | Газар доор нууц өрөөтэй болох
+a1 Луутай болох | Ганц эвэрт морьтой болох
+a1 Хүүхэлдэйн кинонд тоглох | Тоглоомын дүр болох
+a1 Нэг өдөр унтахгүй тоглох | Нэг өдөр өдөржин унтах
+a1 Шоколадан байшинтай болох | Зайрмагаар дүүрэн хөргөгчтэй болох
+a1 Супер хүчтэй болох | Супер хурдан болох
+a1 Шидтэний сургуульд сурах | Баатрын сургуульд сурах
+a1 Өглөө бүр хуушуур идэх | Өглөө бүр бин идэх
+n1 Гэрийн даалгавраа хийгээгүй атлаа хийсэн гэж хэлж байсан хүн гараа өргө.
+n1 Дургүй хоолоо нууцаар хаяж байсан хүн гараа өргө.
+n1 Гэртээ аяга таваг хагалж байсан хүн гараа өргө.
+n1 Ээжийнхээ утсаар нууцаар тоглож байсан хүн гараа өргө.
+n1 Морь унаж байсан хүн гараа өргө.
+n1 Мод руу авирч байсан хүн гараа өргө.
+n1 Шөнө харанхуйгаас айж байсан хүн гараа өргө.
+n1 Чихрээ нууж хадгалж байсан хүн гараа өргө.
+n1 Хүүхэлдэйн киноны дууг цээжээр мэддэг хүн гараа өргө.
+n1 Гэртээ тэжээвэр амьтантай хүн гараа өргө.
+n1 Унадаг дугуй унаж чаддаг хүн гараа өргө.
+n1 Цасан хүн хийж байсан хүн гараа өргө.
+d1 Дуртай амьтныхаа дууг 10 секунд дуурай.
+d1 Гэр бүлийн нэг гишүүнийг дуурай. Бусад нь хэн болохыг таана.
+d1 Хажууд чинь суугаа хүнийг тэвэр.
+d1 20 секунд бүжиглэ.
+d1 Дуртай дууныхаа 2 мөрийг дуул.
+d1 Нэг хөл дээрээ 15 секунд зогс.
+d1 Нэг амьтныг үггүйгээр дүрсэл. Бусад нь таана.
+d1 Хамгийн инээдтэй царайгаа гарга.
+d1 Аав эсвэл ээжийнхээ байнга хэлдэг үгийг дуурай.
+d1 5 секундэд 5 жимсний нэр хэл.
+d1 Энд байгаа хүн бүрт нэг сайхан үг хэл.
+d1 Робот шиг алхаж өрөөг тойр.
+d1 Үлгэрийн эхний өгүүлбэрийг зохиож хэл. Дараагийн хүн үргэлжлүүлнэ.
+d1 Босоод 5 удаа үсэр.
+q1 {B} супер баатар болбол ямар нэртэй байх вэ?
+q1 {B} амьтан байсан бол ямар амьтан байх вэ?
+d1 {B} шиг алхаж үзүүл.
+d1 {B} нэг амьтан сонгоно. Чи тэр амьтныг дуурай.
+r1 10 5 амьтан нэрлэ.
+r1 10 5 жимс нэрлэ.
+r1 10 Тэнгэрт байдаг 3 зүйл нэрлэ.
+r1 10 Шар өнгөтэй 4 зүйл нэрлэ.
+r1 10 Далайд амьдардаг 4 амьтан нэрлэ.
+r1 10 5 хүүхэлдэйн киноны нэр хэл.
+r1 10 Хувцасны 5 зүйл нэрлэ.
+r1 10 Сургуульд байдаг 5 зүйл нэрлэ.
+r1 15 Англиар 1-ээс 10 хүртэл тоол.
+r1 15 Гэр бүлийн гишүүн бүрийн дуртай хоолыг хэл.
+`},
+ hot:{name:'Халуун 18+', note:'Зөвхөн насанд хүрэгчдэд', color:'#d63b3b', adult:true, lock:true, src:`
+q3 Анхны үнсэлтээ ярь.
+q3 Хамгийн муу болзоогоо ярь.
+q3 Хайртай хүнийхээ төлөө хийсэн хамгийн солиотой зүйлээ хэл.
+q3 Энд байгаа хэн нэгэнд сэтгэл алдарч байсан уу?
+q3 Хэнд ч хэлээгүй хайр дурлалын нэг түүхээ ярь.
+q3 Хүний юу нь хамгийн түрүүнд анхаарлыг чинь татдаг вэ?
+q3 Хамгийн сүүлд хэнд «хайртай» гэж бичсэн бэ?
+q3 EX-дээ одоо юу гэж хэлмээр байна?
+q3 Танилцах апп ашиглаж байсан уу? Хамгийн сонин тохиолдол чинь юу вэ?
+q3 Хайртай хүнээсээ нууж байгаа зүйл байна уу?
+q3 Хамгийн их атаархсан үеэ ярь.
+q3 Нэг шөнө ямар ч дүрэмгүй бол юу хийх вэ?
+q3 Анх хэзээ дурласан бэ? Тэр хүн мэдсэн үү?
+q3 Хамгийн романтик гэж боддог болзоо ямар байх вэ?
+q3 Хэн нэгэнд сэтгэлээ илчлээд татгалзуулж байсан уу? Яаж давсан бэ?
+q3 Хайртай хүнд чинь заавал байх ёстой 3 чанар юу вэ?
+q3 Ямар зан тэр даруй сэтгэлийг чинь буцаадаг вэ?
+q3 Хамгийн сүүлд хэн чамайг улайлгасан бэ?
+q3 Хамгийн удаан үргэлжилсэн харилцаа чинь хэр удаан байсан бэ?
+q3 Ямар дуу сонсохоороо хуучин дурлалаа санадаг вэ?
+q3 Хайр дурлалд гаргасан хамгийн том алдаагаа ярь.
+q3 Анхны болзоон дээр юу хийвэл хамгийн их сэтгэгдэл төрүүлэх вэ? Чи өөрөө юу хийдэг вэ?
+q3 Хэн нэгэнтэй гэнэт ярихаа больж байсан уу? Яагаад?
+q3 Хайр дурлалын талаарх бодолд чинь хамгийн их нөлөөлсөн кино, дуу юу вэ?
+q3 Хэн нэгэнд нууцаар дурлаад хэлж чадаагүй үе байсан уу?
+q3 Хамгийн сонин газар болсон болзоогоо ярь.
+q3 Хайр, мөнгө хоёроос аль нь илүү чухал вэ? Шударгаар хариул.
+q3 Ямар хайр дурлалын түүхэндээ одоо болтол харамсдаг вэ?
+q3 EX-ийнхээ аль зан дээр одоо инээдэг вэ?
+q3 Хамгийн гоё сэтгэлийн үгийг хэнээс сонссон бэ?
+q3 Хайртай хүнтэйгээ хамгийн сүүлд хэзээ, юунаас болж маргалдсан бэ?
+q3 Ямар ч алдартай хүнтэй нэг удаа болзож болдог бол хэнийг сонгох вэ?
+w3 Хэн нь хамгийн олон хүнд таалагдаж байсан бэ?
+w3 Хэн нь EX-дээ шөнө мессеж бичдэг вэ?
+w3 Хэн нь анхны болзоон дээр хамгийн их ярьдаг вэ?
+w3 Хэн нь хамгийн сайн үнсдэг байх вэ?
+w3 Хэн нь анх хараад л дурладаг вэ?
+w3 Хэн нь хамгийн романтик захидал бичих вэ?
+w3 Хэн нь хамгийн сайн сээтэгнэдэг вэ?
+w3 Хэн нь танилцах апп дээр хамгийн удаан сонголт хийдэг вэ?
+w3 Хэн нь хамгийн түрүүнд «хайртай» гэж хэлдэг вэ?
+w3 Хэн нь болзоонд хамгийн удаан бэлддэг вэ?
+w3 Хэн нь хамгийн олон нууц дурлалтай байсан бэ?
+w3 Хэн нь EX-тэйгээ найз хэвээр үлддэг вэ?
+w3 Хэн нь хамгийн санаанд оромгүй хүнтэй гэрлэх вэ?
+w3 Хэн нь хамгийн романтикаар гэрлэх санал тавих вэ?
+w3 Хэн нь сэтгэлээ хамгийн сайн нуудаг вэ?
+w3 Хэн нь хамгийн амархан улайдаг вэ?
+w3 Хэн нь хайртдаа хамгийн их бэлэг авч өгдөг вэ?
+a3 EX-ийнхээ мессежийг найзууд чинь унших | EX-ийнхээ мессежийг одоогийн хайрт чинь унших
+a3 Анхны болзоон дээр хэт их ярих | Анхны болзоон дээр огт ярихгүй суух
+a3 Нэг том хайр | Олон жижиг адал явдал
+a3 Хэт атаархдаг хайрт | Огт атаархдаггүй хайрт
+a3 Анх хараад дурлах | Удаан найзалсны эцэст дурлах
+a3 Хэтэрхий романтик хайрт | Огт романтик биш хайрт
+a3 Бүх EX-үүд чинь нэг үдэшлэгт ирэх | Хайртай хүнийхээ бүх EX-үүдтэй уулзах
+a3 Мессежээр сэтгэлээ илчлэх | Нүүр тулж сэтгэлээ илчлэх
+a3 Ухаантай хайрт | Хөгжилтэй хайрт
+a3 Гэнэтийн болзоо | Нарийн төлөвлөсөн болзоо
+a3 Хайртай хүнтэйгээ нэг жил өөр өөр хотод амьдрах | Нэг жил өдөр бүр 24 цаг хамт байх
+a3 EX-ийнхээ хуриманд очих | EX чинь чиний хуриманд ирэх
+a3 Болзоонд ээжийгээ дагуулж очих | Болзоонд хамгийн дотны найзаа дагуулж очих
+a3 Үргэлж сээтэгнэдэг хайрт | Сэтгэлээ огт илэрхийлдэггүй хайрт
+n3 Хоёр хүнтэй зэрэг болзож байсан хүн гараа өргө.
+n3 Найзынхаа хайртад сэтгэл алдарч байсан хүн гараа өргө.
+n3 Болзооноос худлаа шалтаг хэлээд зугтаж байсан хүн гараа өргө.
+n3 EX-тэйгээ эргэж нийлж байсан хүн гараа өргө.
+n3 Анх хараад дурлаж байсан хүн гараа өргө.
+n3 Танилцах апп ашиглаж байсан хүн гараа өргө.
+n3 Танихгүй хүнээс утасны дугаар авч байсан хүн гараа өргө.
+n3 Хайрын захидал бичиж байсан хүн гараа өргө.
+n3 EX-ийнхээ бэлгийг одоо ч хадгалж байгаа хүн гараа өргө.
+n3 Сохор болзоонд явж байсан хүн гараа өргө.
+n3 Хайртай хүнийхээ төлөө өөр хот руу явж байсан хүн гараа өргө.
+n3 EX-ийнхээ мессежийг устгаж чадаагүй хүн гараа өргө.
+n3 Нэг хүнд нэг жилээс илүү нууцаар дурлаж байсан хүн гараа өргө.
+n3 Болзоонд өөр нэрээр танилцаж байсан хүн гараа өргө.
+d3 Баруун талд суугаа хүндээ хамгийн гоё магтаалаа хэл.
+d3 EX-ийнхээ нэрийн эхний үсгийг хэл.
+d3 Нэг хүний нүд рүү 10 секунд инээлгүй ширт.
+d3 Хамгийн сүүлийн хайрын мессежээ нэргүйгээр чангаар унш.
+d3 Хэн нэгнийг болзоонд урьж байгаа мэт хамгийн хөгжилтэйгээр хэлж үзүүл.
+d3 Сэтгэлээ илчилж байгаа мэт хамгийн романтик өгүүлбэрээ хэл.
+d3 Энд байгаа хүн бүрийн хамгийн сэтгэл татам чанарыг нэг үгээр хэл.
+d3 Анхны болзооныхоо нэг мөчийг жүжиглэж үзүүл.
+d3 Сонссон хамгийн муу танилцах үгээ хэлж үзүүл.
+d3 Хамгийн сүүлд зүрх илгээсэн хүнийхээ нэрийн эхний үсгийг хэл.
+d3 Дуртай хайрын дуугаа 15 секунд дуул.
+q3 {B} анхны болзоонд юу хийх ёстой вэ? Зөвлөгөө өг.
+q3 {B} болзоонд урьсан бол хаашаа явах байсан бэ?
+d3 Чи {B} хоёр бие биедээ хамгийн гоё магтаалаа хэл.
+d3 Чи {B} хоёр 10 секунд бие биеийнхээ нүд рүү инээлгүй хар.
+r3 10 Сээтэгнэх 3 арга хэл.
+r3 15 Анхны болзоонд хэлж болохгүй 3 зүйл хэл.
+r3 10 Хүний сэтгэл татдаг 4 чанар хэл.
+r3 15 Хамгийн романтик 3 киноны нэр хэл.
+r3 10 Болзоонд явах 5 газар нэрлэ.
+r3 10 Хайрын тухай 3 дуу хэл.
+r3 10 Сэтгэлээ илэрхийлэх 3 өөр арга хэл.
+`},
+ new:{name:'Дөнгөж танилцсан', note:'Анх уулзаж байгаа хүмүүс', color:'#0891b2', src:`
+q1 Нэрийг чинь хэн өгсөн бэ? Ямар учиртай нэр вэ?
+q1 Хаана төрж өссөн бэ? Тэр газрын хамгийн гоё нь юу вэ?
+q1 Амралтын өдрөө ихэвчлэн юу хийж өнгөрөөдөг вэ?
+q1 Хамгийн сүүлд үзсэн кино эсвэл цуврал чинь юу вэ? Бусдад санал болгох уу?
+q1 Хүүхэд байхдаа хэн болно гэж мөрөөддөг байсан бэ?
+q1 Утсан дээрээ хамгийн их ашигладаг апп чинь юу вэ?
+q1 Аль улсад заавал очиж үзмээр байна? Яагаад?
+q1 Хамгийн дуртай хоол чинь юу вэ? Хэний хийснийг нь хамгийн их магтдаг вэ?
+q1 Танихгүй хүмүүс чамайг анх хараад юу гэж боддог бол?
+q1 Сүүлийн үед юунд хамгийн их мөнгө зарцуулж байна?
+q1 Ямар авьяастай вэ? Энд үзүүлж болох уу?
+q1 Хамгийн сүүлд ямар шинэ юм сурсан бэ?
+q1 Чамайг сайн мэддэг хүн чамайг 3 үгээр яаж тодорхойлох вэ?
+q1 Өнөөдөр энд ирэхээсээ өмнө юу хийсэн бэ?
+q1 Ажил чинь юу вэ? Танихгүй хүнд нэг өгүүлбэрээр тайлбарла.
+q1 Хамгийн сүүлд юунд гэнэт баярласан бэ?
+q2 Амьдралдаа гаргасан хамгийн зөв шийдвэр чинь юу вэ?
+q2 Сүүлийн нэг жилд юугаараа хамгийн их бахархаж байна?
+q2 Чамайг юу хамгийн хурдан уурлуулдаг вэ?
+q2 Хүмүүс чамаас ихэвчлэн ямар зөвлөгөө асуудаг вэ?
+q2 Ойрын 5 жилд заавал хийх гэж байгаа нэг зүйл юу вэ?
+q2 Шинэ хүнтэй танилцахдаа юуг нь хамгийн түрүүнд анзаардаг вэ?
+q2 Энд байгаа хүмүүсийг анх хараад юу гэж бодсон бэ? Шударгаар хэл.
+q2 {B} анх харахад ямар хүн шиг санагдсан бэ?
+q1 Хүмүүс чамаас хамгийн их асуудаг, хариулж залхсан асуулт юу вэ?
+w1 Хэн нь хамгийн олон улсад очсон бол?
+w1 Хэн нь хамгийн сайн хоол хийдэг бол?
+w1 Хэн нь хамгийн олон найзтай бол?
+w1 Хэн нь уулзалтад хамгийн их хоцордог бол?
+w1 Хэн нь сургуульдаа хамгийн сайн сурдаг байсан бол?
+w1 Хэн нь сая төгрөгийг хамгийн хурдан үрэх вэ?
+w1 Хэн нь амралтын өдөр хамгийн удаан унтдаг бол?
+w1 Хэн нь хамгийн олон хэлээр ярьдаг бол?
+w2 Хэн нь нууцаа хамгийн сайн хадгалдаг бол?
+w2 Хэн нь энд байгаа хүмүүсээс хамгийн их зүйл нууж байгаа бол?
+a1 Уул | Далай
+a1 Цай | Кофе
+a1 Хот | Хөдөө
+a1 Нохой | Муур
+a1 Зун | Өвөл
+a1 Кино театр | Гэртээ кино үзэх
+a1 Олон найз | Цөөн дотны найз
+a1 Мессеж бичих | Утсаар ярих
+a2 Их цалинтай уйтгартай ажил | Бага цалинтай дуртай ажил
+a2 Үргэлж үнэнийг хэлдэг найз | Юу ч болсон дэмждэг найз
+n1 Хөдөө төрсөн хүн гараа өргө.
+n1 Энэ жил гадаадад явсан хүн гараа өргө.
+n1 Морь унаж чаддаг хүн гараа өргө.
+n1 Ямар нэг хөгжмийн зэмсэг тоглодог хүн гараа өргө.
+n1 Ах эгчийнхээ хувцсыг өмсөж өссөн хүн гараа өргө.
+n1 Өнөөдөр энд нэгээс илүү хүнийг анх удаа харж байгаа хүн гараа өргө.
+n2 Хэн нэгнийг анх хараад буруу дүгнэж байсан хүн гараа өргө.
+d1 Өөрийгөө 10 секундэд танилцуул. Нэр, ажил, нэг сонин баримт.
+d1 Утсан дээрх хамгийн сүүлийн зургаа бүгдэд үзүүлээд тайлбарла.
+d1 Өөрийнхөө тухай хоёр үнэн, нэг худал хэл. Бусад нь худлыг нь таана.
+d1 Баруун талд чинь сууж байгаа хүнийг 3 үгээр магт.
+d1 Хүүхэд байхдаа бүжиглэдэг байсан бүжгээсээ үзүүл.
+d2 Энд байгаа хүн бүрийг нэг үгээр тодорхойл.
+r1 10 Энд байгаа хүмүүсийн нэрийг бүгдийг нь хэл.
+r1 10 Улаанбаатарын 5 дүүргийн нэр хэл.
+r1 15 Өөрийнхөө тухай 5 баримт хэл.
+r1 10 4 дуучин эсвэл хамтлаг нэрлэ.
+`},
+ old:{name:'Хуучин найзууд', note:'Бие биеэ сайн мэддэг. Нууц задална', color:'#7b4fe0', adult:true, lock:true, src:`
+q1 Энд байгаа хэнтэй хамгийн эртнээс найз вэ? Анх яаж танилцсан бэ?
+q1 Энэ бүлгийн хамгийн инээдтэй дурсамж юу вэ?
+q1 Энд байгаа хэн нэгнээс зээлээд буцааж өгөөгүй юм байна уу?
+q1 Найзуудынхаа хэнийд нь хамгийн олон хонож байсан бэ?
+q1 Чи {B} хоёр хамгийн их ичиж байсан үеэ ярь.
+q1 Найзуудынхаа хэний ээж аав чамд хамгийн их таалагддаг вэ?
+q2 Найзууддаа одоо болтол хэлээгүй нэг нууцаа хэл.
+q2 Найзууддаа хэлсэн хамгийн том худал чинь юу вэ?
+q2 Энд байгаа хэн нэгэнд атаархаж байсан уу? Юунд нь?
+q2 Найзынхаа хайртад дургүй байсан ч хэлэлгүй өнгөрсөн үе байна уу?
+q2 Энд байгаа хүмүүсээс хэнтэй нэг сар хамт амьдрах вэ? Хэнтэй хэзээ ч амьдрахгүй вэ?
+q2 Сүүлийн жилд найзуудаасаа хэн нь хамгийн их өөрчлөгдсөн бэ? Сайнаар уу, муугаар уу?
+q2 Энд байгаа хэн нэгэнд гомдсон ч хэлээгүй зүйл байна уу?
+q2 {B} чиний тухай ямар нууц мэддэг вэ? Хэлэхийг нь зөвшөөрөх үү?
+q2 Найзынхаа өгсөн бэлгийг өөр хүнд дахин бэлэглэж байсан уу?
+q3 Найзынхаа эхнэрт эсвэл нөхөрт нүд унагаж байсан уу?
+q3 Найзынхаа EX-тэй дотно болж байсан уу?
+q3 Найзаасаа одоо болтол нууж яваа хамгийн том зүйл чинь юу вэ?
+q3 Найзынхаа ард нь муу ярьж байсан уу? Юу гэж ярьсан бэ?
+q3 Найзынхаа нууцыг өөр хүнд задалж байсан уу?
+q3 Энд байгаа хэний амьдралтай солимоор байна? Юуных нь төлөө?
+q3 Найзынхаа хайртыг анх хараад юу гэж бодсон бэ? Шударгаар хэл.
+q3 Найзуудынхаа хэнд нь мөнгө зээлэхгүй вэ? Яагаад?
+w1 Хэн нь найзуудаа хамгийн их хүлээлгэдэг вэ?
+w1 Хэн нь найз бүрийнхээ төрсөн өдрийг санадаг вэ?
+w1 Хэн нь хамгийн муу зөвлөгөө өгдөг вэ?
+w1 Хэн нь хамгийн их зээлээд хамгийн удаан буцааж өгдөг вэ?
+w2 Хэн нь шинэ хайртай болмогцоо найзуудаа мартдаг вэ?
+w2 Хэн нь нууцыг хамгийн хурдан задалдаг вэ?
+w2 Хэн нь EX-ээ одоо ч мартаагүй байгаа вэ?
+w2 Хэн нь шөнө дунд залгахад хамгийн түрүүнд ирэх вэ?
+w3 Хэн нь найзынхаа хайртад хамгийн их таалагддаг бол?
+w3 Хэн нь найзуудаасаа хамгийн том нууц нууж байгаа вэ?
+w3 Хэн нь хэзээ нэгэн цагт найзынхаа EX-тэй үерхэх вэ?
+a2 Найзынхаа нууцыг мэдэх | Өөрийнхөө нууцыг найзууддаа хэлэх
+a2 Найз чинь чамд худлаа хэлэх | Найз чинь чамаас юм нуух
+a2 Хуучин найзтайгаа муудах | Хайртайгаа муудах
+a3 Найз чинь EX-тэй чинь үерхэх | Чи найзынхаа EX-тэй үерхэх
+a3 Бүх мессежээ найзууддаа уншуулах | Утасныхаа бүх зургийг найзууддаа үзүүлэх
+n1 Энд байгаа хэн нэгэнтэй муудалцаж байсан хүн гараа өргө.
+n1 Найзуудаа нэг цагаас илүү хүлээлгэж байсан хүн гараа өргө.
+n2 Найзынхаа мессежийн дэлгэцийн зургийг өөр хүнд явуулж байсан хүн гараа өргө.
+n2 Энд байгаа хэн нэгний ард нь муу ярьж байсан хүн гараа өргө.
+n2 Найзуудтайгаа уулзахгүйн тулд шалтаг зохиож байсан хүн гараа өргө.
+n3 Найзынхаа хайртад дурлаж байсан хүн гараа өргө.
+n3 Найзынхаа утсыг сэм ухаж байсан хүн гараа өргө.
+n3 Найзынхаа EX-тэй болзож байсан хүн гараа өргө.
+d1 Энэ бүлгийн хамгийн инээдтэй дурсамжийг үггүйгээр дүрслэн үзүүл.
+d1 Энд байгаа нэг хүнийг дуурай. Бусад нь хэн болохыг таана.
+d2 Найзуудынхаа группийн чатаас хамгийн сүүлийн 3 мессежийг чангаар унш.
+d2 Энд байгаа хүн бүрт хэлж чадалгүй явсан нэг шударга үгээ хэл.
+d3 {B} чиний утаснаас нэг мессеж сонгоод бүгдэд уншина.
+d3 Хамгийн сүүлд хэнтэй чатласнаа бүгдэд үзүүл.
+r1 10 Энэ бүлэг хамтдаа очиж байсан 3 газрыг хэл.
+r2 15 {B} хамгийн их дуртай 3 зүйлийг хэл. {B} зөв эсэхийг хэлнэ.
+r3 15 Найзуудынхаа 3 EX-ийн нэрийг хэл.
+`},
+ men:{name:'Эрчүүд', note:'Зөвхөн эрчүүд цугласан үед', color:'#34506f', adult:true, lock:true, src:`
+q1 Анх хэзээ сахлаа хуссан бэ? Хэн зааж өгсөн бэ?
+q1 Анхны машин чинь юу байсан бэ? Эсвэл ямар машинтай болохыг мөрөөддөг вэ?
+q1 Ааваасаа сурсан хамгийн хэрэгтэй зүйл юу вэ?
+q1 Хүүхэд байхдаа хийсэн хамгийн том балмад үйлдлээ ярь.
+q1 Цэрэгт явсан бол хамгийн хэцүү өдрөө ярь. Яваагүй бол яагаад?
+q1 Засаж чадахгүй юмыг «чадна» гээд оролдож байсан уу? Юу болсон бэ?
+q1 Хамгийн муу үсчилгээгээ ярь.
+q1 Хамгийн сүүлд хэнтэй муудалцсан бэ? Хэн нь зөв байсан бэ?
+q2 Анхны хайраа санаж байна уу? Одоо юу хийж байгаа бол?
+q2 Хайртдаа хэлж чадаагүй нэг зүйлээ хэл.
+q2 Мөнгөнөөс болж хамгийн их ичиж байсан үеэ ярь.
+q2 Аавдаа одоо юу хэлмээр байна?
+q2 Амьдралдаа хамгийн их айсан өдрөө ярь.
+q2 Ажлаасаа гарчихъя гэж хамгийн их бодсон өдрөө ярь.
+q2 Хайртдаа хэлэлгүй худалдаж авсан юм байна уу?
+q2 Хамгийн их мөнгө үрсэн утгагүй худалдан авалтаа хэл.
+q3 Хайртдаа хэлсэн хамгийн том худал чинь юу вэ?
+q3 EX-ийнхээ олон нийтийн сүлжээг одоо ч шалгадаг уу?
+q3 Найзынхаа хайртад нүд унагаж байсан уу? Найз чинь мэддэг үү?
+q3 Нэг зэрэг хоёр хүнтэй үерхэж байсан уу?
+q3 Хайртаа хаяж байсан уу, хаягдаж байсан уу? Аль нь илүү хэцүү байсан бэ?
+q3 Хайртынхаа утсыг сэм шалгаж байсан уу? Юу олсон бэ?
+q3 Энд байгаа хэний хайрт чамд хамгийн их таалагддаг вэ?
+w1 Хэн нь хамгийн муу жолооддог вэ?
+w1 Хэн нь хамгийн сайн шарсан мах хийдэг вэ?
+w1 Хэн нь видео тоглоомд хамгийн их цаг зарцуулдаг вэ?
+w1 Хэн нь хамгийн түрүүнд аав болох вэ?
+w1 Хэн нь цалингаа хамгийн хурдан дуусгадаг вэ?
+w2 Хэн нь хайртынхаа үгнээс хэзээ ч гардаггүй вэ?
+w2 Хэн нь хамгийн сайн аав болох вэ?
+w2 Замд машин нь эвдэрвэл хэн нь хамгийн түрүүнд туслахаар ирэх вэ?
+w3 Хэн нь хамгийн олон хүнтэй үерхсэн бол?
+w3 Хэн нь хайртдаа хамгийн их худлаа хэлдэг бол?
+w3 Хэн нь EX-дээ хамгийн сүүлд мессеж бичсэн бол?
+a1 Бөх | Хөл бөмбөг
+a1 Загас барих | Ан хийх
+a1 Шинэ машин | Нэг жил аялах
+a1 Найзуудтайгаа аялах | Хайртайгаа аялах
+a2 Хоёр дахин их цалин | Долоо хоногт 3 өдөр амрах
+a3 Хайртынхаа бүх мессежийг унших | Хайрт чинь чиний бүх мессежийг унших
+a3 EX-тэйгээ гэнэт тааралдах | Хайртынхаа EX-тэй тааралдах
+n1 Машинаа мөргөж байсан хүн гараа өргө.
+n1 Хоол хийж сураагүй хүн гараа өргө.
+n1 Найздаа мөнгө зээлээд буцааж аваагүй хүн гараа өргө.
+n2 Хайртынхаа төрсөн өдрийг мартаж байсан хүн гараа өргө.
+n2 Найзынхаа хайртад дургүй байсан хүн гараа өргө.
+n3 Хайртаасаа мөнгө нууж байсан хүн гараа өргө.
+n3 Нэг өдөр хоёр хүнтэй болзож байсан хүн гараа өргө.
+n3 EX-дээ шөнө дунд мессеж бичиж байсан хүн гараа өргө.
+d1 Бөхийн дэвээ 10 секунд үзүүл.
+d1 Хамгийн дуртай машиныхаа дууг гаргаж үзүүл.
+d1 Энд байгаа нэг хүнийг 20 секунд чин сэтгэлээсээ магт.
+d2 Утасныхаа хамгийн сүүлийн 5 зургийг бүгдэд үзүүл.
+d2 Хайртдаа одоо «Чамайг санаж байна» гэж мессеж бич.
+d3 Хамгийн сүүлд бичсэн мессежээ чангаар унш.
+r1 10 5 машины марк нэрлэ.
+r1 15 Монгол бөхийн 5 цолтны нэр хэл.
+r2 15 Хайртдаа хэлж болох 3 романтик үг хэл.
+`},
+ girls:{name:'Охид', note:'Зөвхөн охид цугласан үед', color:'#b63fa6', adult:true, lock:true, src:`
+q1 Анх хэзээ будаг хэрэглэж үзсэн бэ? Ямар болсон бэ?
+q1 Хамгийн дуртай хувцас чинь аль нь вэ? Хэзээ өмсдөг вэ?
+q1 Хамгийн их санаж явдаг охидын уулзалтаа ярь.
+q1 Ээжээсээ сурсан хамгийн хэрэгтэй зүйл юу вэ?
+q1 Хамгийн сүүлд өөртөө юу бэлэглэсэн бэ?
+q1 Өсвөр насандаа аль дуучинд дурласан бэ?
+q1 Хамгийн их харамссан үсчилгээгээ ярь.
+q2 Анхны хайртайгаа өнөөдөр гэнэт тааралдвал юу гэж хэлэх вэ?
+q2 Хамгийн сүүлд хэнд атаархсан бэ?
+q2 Ээждээ одоо болтол хэлээгүй нууц чинь юу вэ?
+q2 Найзынхаа хайртад дургүй байсан ч хэлээгүй үе байна уу?
+q2 Хайртай хүнээсээ хамгийн их юунд гомдож байсан бэ?
+q2 Худалдаж аваад нэг ч удаа өмсөөгүй хувцас хэд байна?
+q2 Эр хүний ямар зан чамайг шууд хөргөдөг вэ?
+q2 Анхны болзоондоо юу өмсөж очсон бэ? Болзоо ямар болсон бэ?
+q3 Найзынхаа нөхөрт эсвэл найз залууд нүд унагаж байсан уу?
+q3 EX-ийнхээ олон нийтийн сүлжээг одоо ч сэм хардаг уу?
+q3 Хайртынхаа утасны нууц үгийг мэддэг үү? Ашиглаж байсан уу?
+q3 Нэг зэрэг хоёр хүнтэй болзож байсан уу? Хэн нь мэдсэн бэ?
+q3 Хайртаасаа одоо ч нууж яваа нэг зүйлээ хэл.
+q3 Энд байгаа найзуудынхаа хэний хайрт хамгийн царайлаг вэ?
+q3 EX-дээ одоо ч сэтгэлтэй юү?
+w1 Хэн нь хайрын асуудлаар хамгийн сайн зөвлөгөө өгдөг вэ?
+w1 Хэн нь хамгийн түрүүнд хуримаа хийх вэ?
+w1 Хэн нь хайртдаа хамгийн гоё хоол хийж өгдөг вэ?
+w1 Хэн нь өдөрт хамгийн олон селфи авдаг вэ?
+w2 Хэн нь хайртаа хамгийн их хардадаг вэ?
+w2 Хэн нь EX-тэйгээ буцаж эвлэрэх вэ?
+w2 Хэн нь найз залуугаа хамгийн удаан нууж байсан бэ?
+w3 Хэн нь хамгийн олон хүнд сэтгэл алдарч байсан бэ?
+w3 Хэн нь хамгийн сонирхолтой нууц амьдралтай вэ?
+w3 Хэн нь EX-дээ шөнө мессеж бичих вэ?
+a1 Үдэшлэгт явах | Гэртээ кино үзэх
+a1 Шинэ даашинз | Шинэ гутал
+a2 Царайлаг ч мөнгөгүй | Энгийн ч баян
+a2 Сэтгэлээ илэрхийлдэггүй хайрт | Хэт их атаархдаг хайрт
+a3 Найзынхаа хайрт урваж байгааг мэдээд хэлэх | Мэдсэн ч хэлэхгүй байх
+a3 Хайртынхаа утсыг үзэх | Хайрт чинь чиний утсыг үзэх
+n1 Найзынхаа хувцсыг зээлээд буцааж өгөөгүй хүн гараа өргө.
+n1 Үсээ өөрөө тайрч байгаад харамсаж байсан хүн гараа өргө.
+n1 Найзтайгаа нэг дор 3 цаг утсаар ярьж байсан хүн гараа өргө.
+n2 Найзынхаа шинэ хайртын олон нийтийн сүлжээг сэм ухаж байсан хүн гараа өргө.
+n2 Хайртдаа «утасгүй байсан» гэж худлаа хэлж байсан хүн гараа өргө.
+n3 Найзынхаа дурласан хүнтэй сэм уулзаж байсан хүн гараа өргө.
+n3 Хайртаасаа өөр хүнтэй үнсэлцэж байсан хүн гараа өргө.
+d1 Хамгийн дуртай дуундаа 10 секунд бүжиглэ.
+d1 Хажууд чинь сууж байгаа найзынхаа хувцсыг загварын шоуны хөтлөгч шиг танилцуул.
+d2 Утсан дээрх хамгийн сүүлийн селфигээ бүгдэд үзүүл.
+d2 EX-ийнхээ нэрийг хэлээд нэг сайн, нэг муу талыг нь хэл.
+d3 Хамгийн сүүлийн чатаа бүгдэд үзүүл. Хэнтэй гэдгийг хэлэх албагүй.
+r1 10 Хайрын тухай 4 кино нэрлэ.
+r2 15 Хайртдаа хэлдэг 3 хайрын үг хэл.
+r2 15 Анхны хайрынхаа тухай 3 баримт хэл.
+`}
+};
+
+const LENS = [20, 30, 50];
+// Асуултын түвшин: easy = зөвхөн Хөнгөн · ramp = хөнгөнөөр эхэлж гүнзгийрнэ (үндсэн) · deep = Гүн ба Халуун шууд.
+const MODES = ['easy', 'ramp', 'deep'];
+const MODE_NOTE = { easy: 'Зөвхөн хөнгөн асуулт. Анх танилцаж буй, хүүхэдтэй бүлэгт.', ramp: 'Хөнгөнөөр эхэлж, аажмаар гүнзгийрнэ.', deep: 'Шууд гүн асуулт. Бие биеэ сайн мэддэг бүлэгт.' };
+const TYPES = {
+ q:{name:'Асуулт', mine:true, verb:'хариулна', info:'Нэрээр нь заасан хүн асуултад шударга хариулна.', rule:'Шударга хариулбал оноо авна. Хариулахгүй бол «Чадаагүй» дар.'},
+ w:{name:'Хэн нь вэ?', verb:'нэг хүнийг заана', info:'Гурав гэж тоолоод бүгд зэрэг нэг хүн рүү заана.', rule:'Гурав гэж тоолоод бүгд зэрэг нэг хүн рүү заа. Хамгийн олон хүний заасан хүн яагаад гэдгээ тайлбарлана.'},
+ a:{name:'Аль нь вэ?', verb:'сонгоно', info:'Хоёр сонголтоос нэгийг нь бүгд зэрэг сонгоно.', rule:'Гурав гэж тоолоод бүгд зэрэг «А» эсвэл «Б» гэж хэл. Цөөн талынхан яагаад гэдгээ тайлбарлана.'},
+ n:{name:'Гараа өргө', verb:'оролцоно', info:'Тийм зүйл хийж байсан хүмүүс гараа өргөнө.', rule:'Тийм хүмүүс гараа өргөнө. Гараа өргөсөн хүмүүсийн нэг нь түүхээ ярина.'},
+ d:{name:'Даалгавар', mine:true, verb:'хийнэ', info:'Нэрээр нь заасан хүн даалгаврыг биелүүлнэ.', rule:'Биелүүлбэл оноо авна. Чадахгүй бол «Чадаагүй» дар.'},
+ r:{name:'Хурдан нэрлэ', mine:true, verb:'нэрлэнэ', info:'Цаг гүйж байхад заасан тооны зүйлийг нэрлэнэ.', rule:'«GO» дармагц цаг гүйнэ. Цаг дуусахаас өмнө бүгдийг нь нэрлэвэл чадсан. Давтсан нь тооцогдохгүй.'}
+};
+const LEVELS = {1:'Хөнгөн', 2:'Гүн', 3:'Халуун'};
+const CUSTOM = {name:'Манай асуулт', note:'Өөрсдөө бичсэн асуулт', color:'#1595c9'};
+const CUSTOM_MAX = 200, TEXT_MAX = 140, OPT_MAX = 60, CUSTOM_SEC = 15;
+const PH = {
+ q:'Жишээ нь: Хамгийн сүүлд юунд их инээсэн бэ?',
+ w:'Жишээ нь: Хэн нь хамгийн түрүүнд гэрлэх вэ?',
+ n:'Жишээ нь: Онгоцонд хоцорч байсан хүн гараа өргө.',
+ d:'Жишээ нь: 20 секунд бүжиглэ.',
+ r:'Жишээ нь: 5 амьтан нэрлэ. Цаг 15 секунд.'
+};
+// Үнэгүй багцууд эхэнд, түгжээтэй (lock) нь араас нь. Насанд хүрэгчдийн (adult) багц бүрд нас асууна.
+const ORDER = ['friends','new','work','couple','family','old','men','girls','hot'];
+const DECK_ICON = { friends:'friends', new:'spark', work:'work', couple:'heart', family:'family', old:'secret', men:'men', girls:'girls', hot:'hot', custom:'pen' };
+// Нээх код: хуудсанд зөвхөн хэш нь байна (sha256('helchih:' + КОД)). Шинэ код = шинэ хэш нэмнэ.
+const UNLOCK = ['6a1c6982d751dca7b1e45a10d62f11e040a99baaa9a328931a912d029f9242fe'];
+const isAdult = k => !!(DECKS[k] && DECKS[k].adult);
+const AVC = ['#ea6a12','#3b67f5','#e23d7f','#0c9e86','#8452f2','#d63b3b','#1595c9','#b7791f'];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const load = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const icon = t => '<svg aria-hidden="true"><use href="#i-' + t + '"/></svg>';
+
+// Картын дугаар нь бичвэрээсээ гардаг тул карт нэмэх, дарааллыг солиход «үзсэн», «үнэлсэн» тэмдэг хадгалагдана.
+function hash(s) { let h = 0x811c9dc5; for (const ch of s) { h ^= ch.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(36); }
+function parse(k, src) {
+ return src.split('\n').map(s => s.trim()).filter(s => /^[qwandr][123] ./.test(s)).map(s => {
+  const c = { id: k.slice(0, 2) + '-' + hash(s.slice(3)), t: s[0], l: +s[1], q: s.slice(3), d: k };
+  if (c.t === 'r') { const m = c.q.match(/^(\d+) (.+)$/); c.s = m ? +m[1] : CUSTOM_SEC; c.q = m ? m[2] : c.q; }
+  return c;
+ });
+}
+ORDER.forEach(k => { DECKS[k].cards = parse(k, DECKS[k].src); });
+const total = () => ORDER.reduce((s, k) => s + DECKS[k].cards.length, 0);
+
+const oneLine = s => String(s || '').replace(/\s+/g, ' ').trim();
+function cleanCustom(list) {
+ if (!Array.isArray(list)) return [];
+ const out = [], seen = new Set();
+ for (const c of list) {
+  if (!c || !TYPES[c.t] || typeof c.q !== 'string') continue;
+  const q = c.t === 'a' ? c.q : oneLine(c.q).slice(0, TEXT_MAX);
+  if (!q || seen.has(c.t + q)) continue;
+  if (c.t === 'a') { const [A, B] = splitAB(q); if (!A || !B) continue; }
+  seen.add(c.t + q);
+  out.push({ t: c.t, l: c.l === 2 ? 2 : 1, q });
+  if (out.length >= CUSTOM_MAX) break;
+ }
+ return out;
+}
+function splitAB(q) { const i = q.indexOf(' | '); return i < 0 ? [q, ''] : [q.slice(0, i), q.slice(i + 3)]; }
+
+const S = {
+ players: load('hl_players', []).filter(x => typeof x === 'string').slice(0, 16),
+ decks: load('hl_decks', ['friends']).filter(k => DECKS[k] || k === 'custom'),
+ likes: load('hx_likes', []).filter(x => typeof x === 'string'),
+ bad: load('hx_bad', []).filter(x => typeof x === 'string'),
+ custom: cleanCustom(load('hx_custom', [])),
+ nohot: load('hx_nohot', false) === true,
+ unlock: load('hx_unlock', false) === true,
+ len: LENS.includes(load('hl_len', 30)) ? load('hl_len', 30) : 30,
+ mode: MODES.includes(load('hl_mode', 'ramp')) ? load('hl_mode', 'ramp') : 'ramp',
+ adult: false,
+ queue: [], pos: 0, turn: 0, hist: [], pts: {}, sum: null, blob: null
+};
+// 18+ багцыг өмнөх удаагаас сэргээхгүй: шинэ бүлэг тоглох бүрд насаа баталгаажуулна.
+const isLocked = k => !!(DECKS[k] && DECKS[k].lock && !S.unlock);
+S.decks = S.decks.filter(k => !isAdult(k) && !isLocked(k) && (k !== 'custom' || S.custom.length));
+if (!S.decks.length) S.decks = ['friends'];
+
+const deckInfo = k => k === 'custom' ? CUSTOM : DECKS[k];
+const customCards = () => S.custom.map(c => ({ id: 'cu-' + hash(c.t + c.q), t: c.t, l: c.l, q: c.q, d: 'custom', s: c.t === 'r' ? CUSTOM_SEC : 0 }));
+const deckCards = k => k === 'custom' ? customCards() : DECKS[k].cards;
+
+function initial(n) { const ch = [...String(n).trim()][0]; return ch ? ch.toUpperCase() : '?'; }
+function color(n) { return AVC[Math.max(0, S.players.indexOf(n)) % AVC.length]; }
+function av(n, size) {
+ return '<span class="av" style="--c:' + color(n) + (size ? ';--s:' + size + 'px' : '') + '" aria-hidden="true">' + esc(initial(n)) + '</span>';
+}
+function avGroup(size) {
+ const shown = S.players.slice(0, 4).map(p => av(p, size)).join('');
+ const rest = S.players.length - 4;
+ return '<span class="avs">' + shown + (rest > 0 ? '<span class="more" style="--s:' + size + 'px">+' + rest + '</span>' : '') + '</span>';
+}
+// «руу / рүү / луу / лүү»: сүүлчийн эгшгээр (и-г үл тоож), р-ээр төгсвөл л.
+function toward(n) {
+ const s = String(n).trim().toLowerCase();
+ const vs = s.match(/[аоуэөүяёюеыaoueё]/g) || [];
+ const last = vs.length ? vs[vs.length - 1] : 'а';
+ const back = /[аоуяёюыaou]/.test(last);
+ return (s.slice(-1) === 'р' ? 'л' : 'р') + (back ? 'уу' : 'үү');
+}
+
+// Олон бүлэг «Гоё» гэсэн карт эрт гарах магадлал өндөр (ердийн карттай харьцуулахад 2/3), гэхдээ үргэлж биш.
+function favor(a) { return a.map(c => [Math.random() ** (G.good.has(c.id) ? 2 : 1), c]).sort((x, y) => x[0] - y[0]).map(x => x[1]); }
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+// Хөнгөн картаар эхэлж, гүн ба халуун карт аажмаар нэмэгдэнэ. Ижил төрлийн карт дараалж гарахгүй.
+function ramp(pool, deep) {
+ const by = { 1: [], 2: [], 3: [] };
+ favor(pool).forEach(c => by[c.l].push(c));
+ const out = [];
+ let prev = null;
+ while (out.length < pool.length) {
+  const i = out.length;
+  const w = deep ? { 1: 1, 2: 1, 3: 1 } : { 1: 1, 2: Math.max(0, Math.min(1.4, (i - 2) / 10)), 3: Math.max(0, Math.min(1.2, (i - 6) / 10)) };
+  const keys = [1, 2, 3].filter(l => by[l].length);
+  const tot = keys.reduce((s, l) => s + w[l], 0);
+  let pick = keys[0];
+  if (tot > 0) { let r = Math.random() * tot; pick = keys.find(l => (r -= w[l]) < 0) || keys[keys.length - 1]; }
+  const arr = by[pick];
+  let j = arr.findIndex(c => c.t !== prev);
+  if (j < 0) j = 0;
+  const c = arr.splice(j, 1)[0];
+  out.push(c); prev = c.t;
+ }
+ return out;
+}
+function build() {
+ let all = [];
+ S.decks.forEach(k => deckCards(k).forEach(c => all.push(c)));
+ const bad = new Set(S.bad), keep = all.filter(c => !bad.has(c.id) && !G.hide.has(c.id));
+ if (keep.length >= 10) all = keep;
+ // Сонгосон түвшинд 10-аас цөөн карт үлдвэл бүх түвшнээр тоглоно (тоглоом тасрахгүй).
+ const lv = S.mode === 'easy' ? (c => c.l === 1) : S.mode === 'deep' ? (c => c.l >= 2) : null;
+ if (lv) { const m = all.filter(lv); if (m.length >= 10) all = m; }
+ const deep = S.mode === 'deep';
+ const seen = new Set(load('hx_seen', []));
+ let fresh = all.filter(c => !seen.has(c.id));
+ if (fresh.length < 10) {
+  const ids = new Set(all.map(c => c.id));
+  save('hx_seen', [...seen].filter(x => !ids.has(x)));
+  fresh = all.slice();
+ }
+ const fs = new Set(fresh);
+ return ramp(fresh, deep).concat(ramp(all.filter(c => !fs.has(c)), deep));
+}
+function markSeen(id) { const s = load('hx_seen', []); if (!s.includes(id)) { s.push(id); save('hx_seen', s.slice(-1500)); } }
+function owner(e) { return TYPES[e.c.t].mine ? e.p : null; }
+// Оноо: Хөнгөн 1, Гүн 2, Халуун 3, цагтай карт нэмэх 1.
+const pts = c => c.l + (c.t === 'r' ? 1 : 0);
+function timerSec(c) {
+ if (c.t === 'r') return c.s || CUSTOM_SEC;
+ if (c.t !== 'd') return 0;
+ let m = c.q.match(/(\d+)\s*секунд/); if (m) return Math.min(300, +m[1]);
+ if (/нэг минут/i.test(c.q)) return 60;
+ m = c.q.match(/(\d+)\s*минут/); return m ? Math.min(300, +m[1] * 60) : 0;
+}
+// {B} = өөр нэг тоглогчийн нэр, тоглогчийн өнгөөр тодруулна.
+const nameTag = n => '<b class="pn" style="--c:' + color(n) + '">' + esc(n) + '</b>';
+const fill = (t, e) => esc(t).split('{B}').join(nameTag(e.b));
+const fillPlain = (t, e) => String(t).split('{B}').join(e.b);
+function cur() { return S.hist[S.hist.length - 1]; }
+function show(id) { ['setup', 'play', 'end'].forEach(s => { $(s).hidden = s !== id; }); window.scrollTo(0, 0); }
+function openDlg(d) { if (typeof d.showModal === 'function') { if (!d.open) d.showModal(); } else d.setAttribute('open', ''); }
+function closeDlg(d) { if (typeof d.close === 'function') d.close(); else d.removeAttribute('open'); }
+
+function renderTypes() {
+ $('types').innerHTML = '<h3>Картын 6 төрөл</h3>'
+  + Object.keys(TYPES).map(k => '<li class="t-' + k + '"><span class="ti">' + icon(k) + '</span><div><b>' + TYPES[k].name + '</b><span>' + TYPES[k].info + '</span></div></li>').join('')
+  + '<li class="tip">Өөрт нь ногдсон картыг биелүүлбэл оноо авна: <b>Хөнгөн</b> 1, <b>Гүн</b> 2, <b>Халуун</b> 3, цагтай карт нэмэх 1. Хамгийн олон оноо авсан нь хожно.</li>'
+  + '<li class="tip">«Аажмаар» сонговол тоглолт хөнгөн картаар эхэлж гүнзгийрнэ. Картыг «Муу» гэж үнэлбэл дахин гарахгүй.' + (ONLINE ? ' Олон бүлэг муу гэсэн карт хэнд ч гарахгүй болно.' : '') + '</li>';
+}
+function deckTile(k) {
+ const d = deckInfo(k);
+ if (isLocked(k)) return '<button type="button" class="deck lock" style="--dc:' + d.color + '" data-deck="' + k + '" aria-label="' + d.name + ', түгжээтэй">'
+  + '<span class="lk">' + icon('lock') + '</span><span class="di">' + icon(DECK_ICON[k]) + '</span>'
+  + '<span class="dn">' + d.name + '</span><span class="dd">' + d.note + '</span><span class="dc">' + deckCards(k).length + ' карт · Түгжээтэй</span></button>';
+ return '<button type="button" class="deck" style="--dc:' + d.color + '" data-deck="' + k + '" aria-pressed="' + S.decks.includes(k) + '">'
+  + '<span class="ck">' + icon('ok') + '</span><span class="di">' + icon(DECK_ICON[k]) + '</span>'
+  + '<span class="dn">' + d.name + '</span><span class="dd">' + d.note + '</span><span class="dc">' + deckCards(k).length + ' карт</span></button>';
+}
+function renderSetup() {
+ $('pcount').textContent = S.players.length ? S.players.length + ' хүн' : '';
+ $('plist').innerHTML = S.players.length
+  ? S.players.map((p, i) => '<span class="chip">' + av(p, 32) + esc(p) + '<button type="button" class="x" data-rm="' + i + '" aria-label="' + esc(p) + ' хасах">' + icon('x') + '</button></span>').join('')
+  : '<p class="empty">Одоохондоо хэн ч алга.</p>';
+ $('dsub').textContent = 'Нэгийг эсвэл хэд хэдийг сонгож болно. Нийт ' + (total() + S.custom.length) + ' карт.';
+ $('dlist').innerHTML = ORDER.filter(k => !(isAdult(k) && S.nohot)).map(deckTile).join('')
+  + (S.custom.length ? deckTile('custom')
+   : '<button type="button" class="deck new" style="--dc:' + CUSTOM.color + '" data-open-custom><span class="di">' + icon('plus') + '</span>'
+    + '<span class="dn">Манай асуулт</span><span class="dd">Өөрсдийнхөө асуултыг бичээд тоглоно</span><span class="dc">Асуулт бичих</span></button>');
+ const ec = $('editCustom');
+ ec.hidden = !S.custom.length;
+ ec.innerHTML = icon('pen') + 'Манай асуултыг засах (' + S.custom.length + ')';
+ $('nohot').setAttribute('aria-pressed', S.nohot);
+ $('lenSeg').querySelectorAll('[data-len]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.len === S.len));
+ $('modeSeg').querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === S.mode));
+ $('modeNote').textContent = MODE_NOTE[S.mode];
+ const miss = [];
+ if (S.players.length < 2) miss.push(S.players.length ? 'дахиад 1 тоглогч нэм' : '2 тоглогч нэм');
+ if (!S.decks.length) miss.push('сэдэв сонго');
+ const h = $('hint');
+ if (miss.length) h.textContent = 'Эхлэхийн өмнө ' + miss.join(', ') + '.';
+ else h.innerHTML = 'Эхний ээлж: <b>' + esc(S.players[0]) + '</b>' + (S.decks.some(isAdult) ? '. Насанд хүрэгчдийн багц сонгосон.' : '');
+ $('start').disabled = miss.length > 0;
+}
+
+// 18+: насанд хүрэгчдийн багцыг сонгох бүрд бүгд насанд хүрсэн эсэхийг асууна.
+let afterAge = null, ageDeck = null;
+function askAge(k, then) { ageDeck = k; afterAge = then; openDlg($('ageDlg')); }
+$('ageYes').addEventListener('click', () => {
+ S.adult = true; closeDlg($('ageDlg'));
+ if (ageDeck && !S.decks.includes(ageDeck)) { S.decks = S.decks.concat(ageDeck); save('hl_decks', S.decks); }
+ ageDeck = null;
+ renderSetup();
+ const f = afterAge; afterAge = null; if (f) f();
+});
+$('ageNo').addEventListener('click', () => {
+ closeDlg($('ageDlg')); afterAge = null; ageDeck = null;
+ S.decks = S.decks.filter(k => !isAdult(k)); save('hl_decks', S.decks); renderSetup();
+});
+
+// Сервер: зөвхөн жинхэнэ сайт дээр (Claude-ын хуудас гадагш хандах эрхгүй). Тоглогчийн нэр ЯВАХГҮЙ:
+// тоо, санамсаргүй дугаар, картын дугаар ба тоглогчийн өөрөө «Бусадтай хуваалцах» дарсан асуулт л явна.
+const API = 'https://api.kittera.com/rpc/';
+const ONLINE = !(window.claude && typeof window.claude.use === 'function') && /^https:/.test(location.protocol);
+const rid = () => (Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2)).replace(/[^a-z0-9]/g, '').slice(0, 14) || 'x000000';
+const DEV = (() => { let d = load('hx_dev', ''); if (!/^[a-z0-9]{6,24}$/.test(d)) { d = rid(); save('hx_dev', d); } return d; })();
+function rpc(fn, body, keep) {
+ if (!ONLINE) return Promise.resolve(null);
+ try {
+  const ctl = !keep && typeof AbortController === 'function' ? new AbortController() : null;
+  const tm = ctl ? setTimeout(() => ctl.abort(), 8000) : 0;
+  return fetch(API + fn, { method: 'POST', keepalive: !!keep, signal: ctl ? ctl.signal : undefined,
+   headers: { 'Content-Type': 'application/json', 'Prefer': 'params=single-object' }, body: JSON.stringify(body || {}) })
+   .then(r => (r.ok ? r.json() : null)).catch(() => null).then(v => { clearTimeout(tm); return v; });
+ } catch (e) { return Promise.resolve(null); }
+}
+function track(kind, extra) {
+ rpc('log_helchih_play', Object.assign({ kind, game: S.gid, device: DEV, decks: S.decks, players: S.players.length, len: S.len, mode: S.mode }, extra || {}), true);
+}
+// Хаанаас ирсэн: зөвхөн ангилал (referrer, апп доторх хөтөч, utm_source), хаяг, IP хадгалахгүй. Тоглолт эхлэх мөрөнд явна.
+// Утгууд db/helchih_plays.sql-ийн жагсаалттай ИЖИЛ байна.
+const SRC = (() => {
+ const ua = navigator.userAgent || '';
+ let q = '', h = '';
+ try { const u = new URLSearchParams(location.search); q = (u.get('utm_source') || u.get('s') || '').toLowerCase(); } catch (e) {}
+ try { h = document.referrer ? new URL(document.referrer).hostname.toLowerCase() : ''; } catch (e) {}
+ const has = re => re.test(q) || re.test(h);
+ if (/MessengerFor|Orca-Android|MESSENGER/i.test(ua) || has(/messenger/)) return 'messenger';
+ if (/Instagram/i.test(ua) || has(/instagram|^ig$/)) return 'instagram';
+ if (/FBAN|FBAV|FB_IAB|FBIOS/i.test(ua) || has(/facebook|^fb$|(^|\.)fb\.(com|me)$/)) return 'facebook';
+ if (/TikTok|musical_ly|Bytedance/i.test(ua) || has(/tiktok/)) return 'tiktok';
+ if (has(/(^|\.)google\.|^google$/)) return 'google';
+ if (/^(www\.)?kittera\.com$/.test(h)) return 'kittera';
+ if (!h || /\.kittera\.com$/.test(h) || /\.github\.io$/.test(h)) return q ? 'other' : 'direct';
+ return 'other';
+})();
+// Түгжээтэй багцыг дарсан, кодоор нээсэн: тоглолтоос гадуур тул хуудас нээсэн санамсаргүй дугаараар (VISIT).
+const VISIT = rid();
+const LOCKED_SEEN = new Set();
+function trackLock(kind, k) {
+ if (kind === 'lock') { if (LOCKED_SEEN.has(k)) return; LOCKED_SEEN.add(k); }
+ rpc('log_helchih_play', { kind, game: VISIT, device: DEV, decks: k ? [k] : [], src: SRC }, true);
+}
+
+// Бусад бүлгийн үнэлгээ ба тоглогчдын нэмсэн (шалгагдсан) асуулт. Сүүлд татсаныг хадгалж, сүлжээгүй үед ч ашиглана.
+// ⛔ Нуух, тодруулах дүрмийг сервер шийднэ (db/helchih_community.sql); энд зөвхөн уншина.
+const G = { hide: new Set(), good: new Set() };
+const strs = a => (Array.isArray(a) ? a.filter(x => typeof x === 'string') : []);
+function applyScores(v) { if (!v || !Array.isArray(v.hide)) return; G.hide = new Set(strs(v.hide)); G.good = new Set(strs(v.good)); }
+function applyCommunity(list) {
+ if (!Array.isArray(list)) return;
+ ORDER.forEach(k => { DECKS[k].cards = DECKS[k].cards.filter(c => !c.cm); });
+ const have = new Set();
+ ORDER.forEach(k => DECKS[k].cards.forEach(c => have.add(c.t + c.q)));
+ list.slice(0, 500).forEach(x => {
+  if (!x || !DECKS[x.d] || !TYPES[x.t] || typeof x.q !== 'string' || !/^\d{1,9}$/.test(String(x.id))) return;
+  const q = oneLine(x.q).slice(0, TEXT_MAX);
+  if (x.t === 'a') { const [A, B] = splitAB(q); if (!A || !B) return; }
+  if (!q || have.has(x.t + q)) return;
+  have.add(x.t + q);
+  DECKS[x.d].cards.push({ id: 'cm-' + x.id, t: x.t, l: [1, 2, 3].includes(+x.l) ? +x.l : 1, q, d: x.d,
+   s: x.t === 'r' ? Math.min(60, Math.max(5, +x.s || CUSTOM_SEC)) : 0, cm: true });
+ });
+}
+applyScores(load('hx_gs', null));
+applyCommunity(load('hx_cm', null));
+if (ONLINE) {
+ rpc('helchih_scores').then(v => { if (v && Array.isArray(v.hide)) { save('hx_gs', v); applyScores(v); } });
+ rpc('helchih_community').then(v => {
+  if (!Array.isArray(v)) return;
+  save('hx_cm', v.slice(0, 500)); applyCommunity(v);
+  if (!$('setup').hidden) renderSetup();
+ });
+}
+setTimeout(() => sendCustom(), 2500);
+function newGame() {
+ S.decks = S.decks.filter(k => k !== 'custom' || S.custom.length);
+ S.decks = S.decks.filter(k => !isLocked(k));
+ if (S.decks.some(isAdult) && !S.adult) { askAge(null, newGame); return; }
+ if (!S.decks.length || S.players.length < 2) { renderSetup(); show('setup'); return; }
+ S.pts = Object.fromEntries(S.players.map(p => [p, 0]));
+ S.hist = []; S.turn = 0; S.pos = 0; S.len = LENS.includes(load('hl_len', 30)) ? load('hl_len', 30) : 30;
+ S.queue = build();
+ S.gid = rid(); S.sent = -1;
+ track('start', { src: SRC });
+ show('play');
+ draw();
+}
+function draw() {
+ stopTimer();
+ if (S.pos >= S.queue.length) { S.queue = build(); S.pos = 0; }
+ const c = S.queue[S.pos++];
+ const p = S.players[S.turn % S.players.length];
+ const others = S.players.filter(x => x !== p);
+ S.turn++;
+ S.hist.push({ c, p, b: others[Math.floor(Math.random() * others.length)] || p, res: null });
+ markSeen(c.id);
+ renderPlay(true);
+}
+function advance() { stopTimer(); if (S.hist.length >= S.len) renderEnd(); else draw(); }
+// Өөрт нь ногдсон карт: Чадсан бол оноо, Чадаагүй бол оноогүй. Бүлгийн карт: дараагийн эсвэл өөр карт.
+function decide(ok) {
+ const e = cur(), w = owner(e);
+ if (w) { e.res = ok ? 'ok' : 'no'; if (ok) S.pts[w] = (S.pts[w] || 0) + pts(e.c); }
+ else e.res = ok ? 'done' : 'skip';
+ advance();
+}
+function undo() {
+ if (S.hist.length < 2 || S.pos < 1) return;
+ stopTimer();
+ S.hist.pop(); S.pos--; S.turn--;
+ const e = cur();
+ if (e.res === 'ok') { const w = owner(e); S.pts[w] = Math.max(0, (S.pts[w] || 0) - pts(e.c)); }
+ e.res = null;
+ renderPlay(true);
+}
+
+// Цаг: «GO» дармагц тоолно, дуусахад чичирч, дуугарна (боломжтой бол).
+const TM = { iv: 0, end: 0, ac: null };
+function stopTimer() { clearInterval(TM.iv); TM.iv = 0; }
+function beep() {
+ try {
+  const ac = TM.ac; if (!ac) return;
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.frequency.value = 880; g.gain.setValueAtTime(0.25, ac.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.6);
+  o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + 0.6);
+ } catch (e) {}
+}
+function toggleTimer() {
+ const b = $('tmr'); if (!b) return;
+ const sec = +b.dataset.sec, n = $('tmrN');
+ if (TM.iv || b.classList.contains('done')) { stopTimer(); b.className = 'tmr'; n.textContent = 'GO'; b.setAttribute('aria-label', sec + ' секундийн цаг эхлүүлэх'); return; }
+ try { TM.ac = TM.ac || new (window.AudioContext || window.webkitAudioContext)(); if (TM.ac.state === 'suspended') TM.ac.resume(); } catch (e) {}
+ TM.end = Date.now() + sec * 1000;
+ b.style.setProperty('--dur', sec + 's');
+ b.className = 'tmr'; void b.offsetWidth; b.className = 'tmr run';
+ b.setAttribute('aria-label', 'Цагийг зогсоох');
+ n.textContent = sec;
+ TM.iv = setInterval(() => {
+  const left = Math.ceil((TM.end - Date.now()) / 1000);
+  if (left > 0) { n.textContent = left; return; }
+  stopTimer(); b.className = 'tmr done'; n.textContent = 'Дууслаа';
+  try { navigator.vibrate && navigator.vibrate([200, 80, 200]); } catch (e) {}
+  beep();
+ }, 200);
+}
+
+function renderPlay(anim) {
+ stopTimer();
+ const e = cur(), t = e.c.t, T = TYPES[t], own = owner(e);
+ $('play').className = 't-' + t;
+ $('markUse').setAttribute('href', '#i-' + t);
+ const n = S.hist.length;
+ $('cnt').textContent = n + ' / ' + S.len;
+ $('progFill').style.width = Math.min(100, n / S.len * 100) + '%';
+ $('pass').innerHTML = av(e.p, 32) + '<span>Утсаа <b>' + esc(e.p) + '</b> ' + toward(e.p) + ' дамжуул' + (own ? '' : ', тэр чангаар уншина') + '</span>';
+ const who = own
+  ? av(own, 38) + '<span><b>' + esc(own) + '</b> ' + T.verb + '</span>'
+  : avGroup(30) + '<span><b>Бүгд</b> ' + T.verb + '</span>';
+ let body;
+ if (t === 'a') {
+  const [A, B] = splitAB(e.c.q);
+  body = '<div class="opts"><div class="opt"><i>А</i><span>' + fill(A, e) + '</span></div><div class="or">эсвэл</div><div class="opt"><i>Б</i><span>' + fill(B, e) + '</span></div></div>';
+ } else body = '<p class="cq"><span>' + fill(e.c.q, e) + '</span></p>';
+ const sec = timerSec(e.c);
+ const timer = sec ? '<div class="tmw"><button id="tmr" class="tmr" type="button" data-sec="' + sec + '" aria-label="' + sec + ' секундийн цаг эхлүүлэх">'
+  + '<svg viewBox="0 0 72 72" aria-hidden="true"><circle class="tr" cx="36" cy="36" r="32"/><circle class="tf" cx="36" cy="36" r="32"/></svg><b id="tmrN">GO</b></button>'
+  + '<span class="tml">' + sec + ' секунд</span></div>' : '';
+ const rate = S.likes.includes(e.c.id) ? 1 : S.bad.includes(e.c.id) ? -1 : 0;
+ const card = $('card');
+ card.className = 'card';
+ card.innerHTML = '<div class="chead"><div class="tags"><span class="pill">' + icon(t) + T.name + '</span>'
+  + '<span class="lvl l' + e.c.l + '"><i><b></b><b></b><b></b></i>' + LEVELS[e.c.l] + '</span>'
+  + (e.c.cm ? '<span class="cmt">' + icon('friends') + 'Тоглогчдын нэмсэн</span>' : '')
+  + '</div>' + (own ? '<span class="ptsc">+' + pts(e.c) + ' оноо</span>' : '') + '</div>'
+  + '<p class="cwho">' + who + '</p>' + body + timer + '<p class="rule">' + T.rule + '</p>'
+  + '<div class="rate"><button type="button" data-rate="-1" aria-pressed="' + (rate === -1) + '">' + icon('meh') + 'Муу карт</button>'
+  + '<button type="button" data-rate="1" aria-pressed="' + (rate === 1) + '">' + icon('hot') + 'Гоё карт</button></div>';
+ if (anim) { void card.offsetWidth; card.classList.add('in'); }
+ $('undo').disabled = !(S.hist.length > 1 && S.pos > 0);
+ $('acts').className = 'acts' + (own ? ' own' : '');
+ $('skip').innerHTML = own ? icon('x') + 'Чадаагүй' : 'Өөр карт';
+ $('next').innerHTML = own ? icon('ok') + 'Чадсан' : 'Дараагийн карт';
+ $('swipe').textContent = own ? 'Биелүүлсэн бол «Чадсан», үгүй бол «Чадаагүй» дар.' : 'Картыг зүүн тийш шударвал дараагийн карт гарна.';
+ $('toks').innerHTML = '<span class="lb">Оноо</span>' + S.players.map(p =>
+  '<span class="tok' + (p === own ? ' on' : '') + '">' + av(p, 24) + esc(p) + '<i>' + (S.pts[p] || 0) + '</i></span>').join('');
+}
+function rateCard(v) {
+ const e = cur(); if (!e) return;
+ const id = e.c.id, was = S.likes.includes(id) ? 1 : S.bad.includes(id) ? -1 : 0;
+ S.likes = S.likes.filter(x => x !== id); S.bad = S.bad.filter(x => x !== id);
+ if (was !== v) (v === 1 ? S.likes : S.bad).push(id);
+ save('hx_likes', S.likes.slice(-500)); save('hx_bad', S.bad.slice(-500));
+ const now = was !== v ? v : 0;
+ if (!id.startsWith('cu-')) rpc('rate_helchih_card', { card: id, device: DEV, v: now }, true);
+ $('card').querySelectorAll('[data-rate]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.rate === now));
+}
+
+function plain(e) { if (e.c.t !== 'a') return fillPlain(e.c.q, e); const [A, B] = splitAB(e.c.q); return fillPlain(A, e) + ' эсвэл ' + fillPlain(B, e) + '?'; }
+function leaders(list, key) {
+ const max = Math.max(0, ...list.map(x => x[key]));
+ return max > 0 ? { max, names: list.filter(x => x[key] === max).map(x => x.p) } : null;
+}
+function summary() {
+ const H = S.hist.filter(e => e.res);
+ const per = S.players.map(p => ({
+  p, pts: S.pts[p] || 0,
+  ok: H.filter(e => owner(e) === p && e.res === 'ok').length,
+  no: H.filter(e => owner(e) === p && e.res === 'no').length
+ }));
+ const likeSet = new Set(S.likes);
+ return {
+  cards: H.length, per,
+  ok: per.reduce((s, x) => s + x.ok, 0), no: per.reduce((s, x) => s + x.no, 0),
+  win: leaders(per, 'pts'), brave: leaders(per, 'ok'), shy: leaders(per, 'no'),
+  liked: [...new Map(H.filter(e => likeSet.has(e.c.id)).map(e => [e.c.id, e])).values()],
+  decks: S.decks.map(k => deckInfo(k).name)
+ };
+}
+function renderEnd() {
+ stopTimer();
+ const m = S.sum = summary();
+ if (S.gid && S.sent !== m.cards) { S.sent = m.cards; track('end', { cards: m.cards, ok: m.ok, no: m.no }); }
+ const award = (lb, L, unit) => '<div class="aw">' + av(L.names[0], 46) + '<div><span>' + lb + '</span><b>' + L.names.map(esc).join(', ') + '</b><span>' + L.max + ' ' + unit + '</span></div></div>';
+ let html = '<div class="stats">'
+  + '<div class="stat"><b>' + m.cards + '</b><span>карт</span></div>'
+  + '<div class="stat"><b>' + m.ok + '</b><span>чадсан</span></div>'
+  + '<div class="stat"><b>' + m.no + '</b><span>чадаагүй</span></div></div>';
+ if (m.win || m.brave || m.shy) {
+  html += '<div class="aws">';
+  if (m.win) html += award('Ялагч', m.win, 'оноо');
+  if (m.brave) html += award('Хамгийн зоригтой', m.brave, 'удаа чадсан');
+  if (m.shy) html += award('Хамгийн нууцлаг', m.shy, 'удаа чадаагүй');
+  html += '</div>';
+ }
+ const rows = m.per.slice().sort((a, b) => b.pts - a.pts);
+ html += '<div class="box"><h3>Оноо</h3><table><thead><tr><th>Тоглогч</th><th class="r">Оноо</th><th class="r">Чадсан</th><th class="r">Чадаагүй</th></tr></thead><tbody>'
+  + rows.map(x => '<tr><td><span class="nmc">' + av(x.p, 26) + esc(x.p) + '</span></td><td class="r"><b>' + x.pts + '</b></td><td class="r">' + x.ok + '</td><td class="r">' + x.no + '</td></tr>').join('')
+  + '</tbody></table></div>';
+ html += '<div class="box"><h3>Гоё гэж үнэлсэн картууд</h3>'
+  + (m.liked.length ? '<ul class="liked">' + m.liked.map(e => '<li>' + esc(plain(e)) + '</li>').join('') + '</ul>' : '<p class="empty">Энэ тоглолтод «Гоё» гэж үнэлсэн карт алга.</p>')
+  + '</div>';
+ $('sum').innerHTML = html;
+ show('end');
+}
+
+// Түгжээтэй багц: жишээ асуулт харуулж, нээх код асууна. Код зөв бол бүх түгжээтэй багц энэ утсанд нээгдэнэ.
+// Төлбөр хараахан байхгүй: кодыг туршилтын хүмүүс, байгууллагад өгнө. Холбоос: https://meowfess.kittera.com/?k=КОД
+let lockDeck = null;
+function openLock(k) {
+ const d = DECKS[k]; lockDeck = k;
+ trackLock('lock', k);
+ $('lockIc').style.setProperty('--dc', d.color); $('lockIc').innerHTML = icon(DECK_ICON[k]);
+ $('lockT').textContent = d.name;
+ $('lockNote').textContent = d.note + '. ' + d.cards.length + ' карт.';
+ const pick = [], top = Math.max(...d.cards.map(c => c.l));
+ ['q', 'w', 'n', 'a'].forEach(t => { const c = d.cards.find(x => x.t === t && x.l === top && !x.cm && !x.q.includes('{B}')); if (c && pick.length < 3) pick.push(c); });
+ $('lockList').innerHTML = pick.map(c => '<li class="t-' + c.t + '"><span class="ti">' + icon(c.t) + '</span><p>'
+  + esc(c.t === 'a' ? splitAB(c.q).join(' эсвэл ') + '?' : c.q) + '</p></li>').join('');
+ $('lockCode').value = ''; $('lockMsg').textContent = ''; $('lockMsg').className = 'msg';
+ openDlg($('lockDlg'));
+}
+async function codeOk(code) {
+ const c = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+ if (c.length < 6 || !(window.crypto && crypto.subtle)) return false;
+ const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('helchih:' + c));
+ const hex = [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+ return UNLOCK.includes(hex);
+}
+function unlockAll() { S.unlock = true; save('hx_unlock', true); }
+$('lockForm').addEventListener('submit', async ev => {
+ ev.preventDefault();
+ const m = $('lockMsg');
+ if (!(await codeOk($('lockCode').value))) { m.textContent = 'Код буруу байна. Дахин шалгаад оруулаарай.'; m.className = 'msg err'; return; }
+ const k = lockDeck; lockDeck = null;
+ if (!S.unlock) trackLock('unlock', k);
+ unlockAll(); closeDlg($('lockDlg'));
+ if (isAdult(k) && !S.adult) askAge(k, null);
+ else if (k && !S.decks.includes(k)) { S.decks = S.decks.concat(k); save('hl_decks', S.decks); }
+ renderSetup();
+});
+$('lockClose').addEventListener('click', () => closeDlg($('lockDlg')));
+$('lockDlg').addEventListener('click', ev => { if (ev.target === $('lockDlg')) closeDlg($('lockDlg')); });
+(() => {
+ let k = null;
+ try { k = new URLSearchParams(location.search).get('k'); } catch (e) {}
+ if (!k) return;
+ try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
+ codeOk(k).then(ok => { if (ok && !S.unlock) { trackLock('unlock', null); unlockAll(); renderSetup(); } });
+})();
+
+// «Манай асуулт»: өөрсдөө бичсэн асуулт энэ утсанд хадгалагдаад, сайт дээр сервер рүү ӨӨРӨӨ явна (CEO 2026-12-07:
+// товч дарж хуваалцуулбал цөөхөн хүн хуваалцана). Шалгагдсаны дараа л бусад бүлэгт «Тоглогчдын нэмсэн» гэж гарна.
+const CE = { t: 'q', l: 1 };
+const SH = new Set(strs(load('hx_shared', [])));   // илгээсэн, эсвэл сервер бүрмөсөн татгалзсан асуулт
+let shBusy = false;
+function sendCustom() {
+ if (!ONLINE || shBusy) return;
+ const todo = S.custom.filter(c => !SH.has('cu-' + hash(c.t + c.q))).slice(0, 10);
+ if (!todo.length) return;
+ shBusy = true;
+ (function next(k) {
+  if (k >= todo.length) { shBusy = false; save('hx_shared', [...SH].slice(-400)); return; }
+  const c = todo[k];
+  rpc('submit_helchih_question', { t: c.t, l: c.l, q: c.q, device: DEV }).then(r => {
+   // Холбоос, утас, хэт богино, монгол биш = дахин илгээхгүй. Хязгаар, сүлжээ = дараа дахин оролдоно.
+   if (r && (r.ok || r.why === 'link' || r.why === 'lang' || r.why === 'len' || r.why === 'bad')) { SH.add('cu-' + hash(c.t + c.q)); next(k + 1); }
+   else { shBusy = false; save('hx_shared', [...SH].slice(-400)); }
+  });
+ })(0);
+}
+function renderCustomForm() {
+ $('ctypes').innerHTML = Object.keys(TYPES).map(k => '<button type="button" class="tch t-' + k + '" data-ct="' + k + '" aria-pressed="' + (CE.t === k) + '"><span class="ti">' + icon(k) + '</span>' + TYPES[k].name + '</button>').join('');
+ const isA = CE.t === 'a';
+ $('cTextWrap').hidden = isA;
+ $('cAB').hidden = !isA;
+ $('cText').placeholder = PH[CE.t] || '';
+ $('clevel').querySelectorAll('[data-cl]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.cl === CE.l));
+ $('cLeft').textContent = (TEXT_MAX - $('cText').value.length) + ' тэмдэгт үлдсэн';
+}
+function renderCustomList() {
+ const n = S.custom.length;
+ $('ccount').textContent = n ? n + ' асуулт' : '';
+ $('cOnly').disabled = !n;
+ $('clist').innerHTML = n
+  ? S.custom.map((c, i) => ({ c, i })).reverse().map(({ c, i }) => {
+    const txt = c.t === 'a' ? splitAB(c.q).join(' эсвэл ') + '?' : c.q;
+    return '<li class="t-' + c.t + '"><span class="ti">' + icon(c.t) + '</span><div><small>' + TYPES[c.t].name + ' · ' + LEVELS[c.l] + '</small><p>' + esc(txt) + '</p></div>'
+     + '<button type="button" class="x" data-cdel="' + i + '" aria-label="Устгах">' + icon('x') + '</button></li>';
+   }).join('')
+  : '<li class="empty">Одоохондоо асуулт алга. Дээрээс төрлөө сонгоод бичээрэй.</li>';
+}
+function openCustom() {
+ $('cMsg').textContent = ''; $('cMsg').className = 'msg';
+ $('cShareNote').hidden = !ONLINE;
+ renderCustomForm(); renderCustomList();
+ openDlg($('customDlg'));
+ setTimeout(() => (CE.t === 'a' ? $('cA') : $('cText')).focus(), 30);
+}
+function customMsg(text, err) { const m = $('cMsg'); m.textContent = text; m.className = 'msg' + (err ? ' err' : ''); }
+function addCustom() {
+ if (S.custom.length >= CUSTOM_MAX) { customMsg('Дээд тал нь ' + CUSTOM_MAX + ' асуулт хадгална. Хуучнаас нь устгаарай.', true); return; }
+ let q;
+ if (CE.t === 'a') {
+  const A = oneLine($('cA').value).replace(/\|/g, '/').slice(0, OPT_MAX), B = oneLine($('cB').value).replace(/\|/g, '/').slice(0, OPT_MAX);
+  if (!A || !B) { customMsg('Хоёр сонголтоо хоёуланг нь бич.', true); (A ? $('cB') : $('cA')).focus(); return; }
+  q = A + ' | ' + B;
+ } else {
+  q = oneLine($('cText').value).slice(0, TEXT_MAX);
+  if (!q) { customMsg('Асуултаа бич.', true); $('cText').focus(); return; }
+ }
+ if (S.custom.some(c => c.t === CE.t && c.q === q)) { customMsg('Энэ асуулт аль хэдийн байна.', true); return; }
+ S.custom.push({ t: CE.t, l: CE.l, q });
+ save('hx_custom', S.custom);
+ sendCustom();
+ if (!S.decks.includes('custom')) { S.decks = S.decks.concat('custom'); save('hl_decks', S.decks); }
+ $('cText').value = ''; $('cA').value = ''; $('cB').value = '';
+ customMsg('Нэмэгдлээ. Нийт ' + S.custom.length + ' асуулт.');
+ renderCustomForm(); renderCustomList(); renderSetup();
+ (CE.t === 'a' ? $('cA') : $('cText')).focus();
+}
+$('customDlg').addEventListener('click', ev => {
+ if (ev.target === $('customDlg')) { closeDlg($('customDlg')); return; }
+ const ct = ev.target.closest('[data-ct]');
+ if (ct) { CE.t = ct.dataset.ct; renderCustomForm(); (CE.t === 'a' ? $('cA') : $('cText')).focus(); return; }
+ const cl = ev.target.closest('[data-cl]');
+ if (cl) { CE.l = +cl.dataset.cl; renderCustomForm(); return; }
+ const del = ev.target.closest('[data-cdel]');
+ if (del) {
+  S.custom.splice(+del.dataset.cdel, 1);
+  save('hx_custom', S.custom);
+  if (!S.custom.length) { S.decks = S.decks.filter(k => k !== 'custom'); save('hl_decks', S.decks); }
+  customMsg('Устгалаа.');
+  renderCustomList(); renderSetup();
+ }
+});
+$('cform').addEventListener('submit', ev => { ev.preventDefault(); addCustom(); });
+$('cText').addEventListener('input', () => { $('cLeft').textContent = (TEXT_MAX - $('cText').value.length) + ' тэмдэгт үлдсэн'; });
+$('cText').addEventListener('keydown', ev => { if (ev.key === 'Enter' && !ev.shiftKey) { ev.preventDefault(); addCustom(); } });
+$('cDone').addEventListener('click', () => { closeDlg($('customDlg')); renderSetup(); });
+$('cClose').addEventListener('click', () => { closeDlg($('customDlg')); renderSetup(); });
+$('cOnly').addEventListener('click', () => {
+ if (!S.custom.length) return;
+ S.decks = ['custom']; save('hl_decks', S.decks);
+ closeDlg($('customDlg')); renderSetup();
+});
+
+// Тоглолтын дүнг 1080×1350 зураг болгоно (Facebook, Instagram-ийн босоо хэмжээ).
+let DL = null;
+const IN_CLAUDE = !!(window.claude && typeof window.claude.use === 'function');
+if (IN_CLAUDE) window.claude.use('downloads').then(d => { DL = d || null; }).catch(() => {});
+function rr(x, X, Y, w, h, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); }
+function wrapLines(x, text, maxW, maxLines) {
+ const words = String(text).split(' '), lines = [];
+ let line = '';
+ for (const w of words) {
+  const t = line ? line + ' ' + w : w;
+  if (x.measureText(t).width <= maxW || !line) line = t; else { lines.push(line); line = w; }
+ }
+ if (line) lines.push(line);
+ if (lines.length > maxLines) {
+  const keep = lines.slice(0, maxLines);
+  let last = keep[maxLines - 1];
+  while (last && x.measureText(last + '…').width > maxW) last = last.slice(0, -1);
+  keep[maxLines - 1] = last + '…';
+  return keep;
+ }
+ return lines;
+}
+function avatar(x, name, cx, cy, r, ring) {
+ x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.fillStyle = color(name); x.fill();
+ if (ring) { x.lineWidth = 6; x.strokeStyle = '#160e20'; x.stroke(); }
+ x.fillStyle = '#fff'; x.font = '800 ' + Math.round(r * 0.9) + 'px Montserrat, system-ui, sans-serif';
+ x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(initial(name), cx, cy + r * 0.04);
+ x.textAlign = 'left'; x.textBaseline = 'alphabetic';
+}
+function dateLabel() { const d = new Date(); return d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0'); }
+async function shareCanvas(m) {
+ const W = 1080, H = 1350, P = 80, cv = document.createElement('canvas');
+ cv.width = W; cv.height = H;
+ const x = cv.getContext('2d');
+ const F = (w, s) => w + ' ' + s + 'px Montserrat, system-ui, sans-serif';
+ try { await Promise.all(['900', '800', '700', '600'].map(w => document.fonts.load(F(w, 40), 'Meowfess өүё'))); } catch (e) {}
+ x.fillStyle = '#160e20'; x.fillRect(0, 0, W, H);
+ let g = x.createRadialGradient(W, 0, 0, W, 0, W * 0.95);
+ g.addColorStop(0, 'rgba(132,82,242,.5)'); g.addColorStop(1, 'rgba(132,82,242,0)');
+ x.fillStyle = g; x.fillRect(0, 0, W, H);
+ g = x.createRadialGradient(0, H * 0.6, 0, 0, H * 0.6, W * 0.85);
+ g.addColorStop(0, 'rgba(242,72,60,.3)'); g.addColorStop(1, 'rgba(242,72,60,0)');
+ x.fillStyle = g; x.fillRect(0, 0, W, H);
+ x.save(); x.translate(P + 46, 128); x.rotate(-7 * Math.PI / 180);
+ rr(x, -46, -46, 92, 92, 28); x.fillStyle = '#f2483c'; x.fill();
+ x.scale(2.1, 2.1); x.translate(-12, -12.6); x.fillStyle = '#fff';
+ x.fill(new Path2D('M4 4.5h16a1.5 1.5 0 0 1 1.5 1.5v9.5a1.5 1.5 0 0 1-1.5 1.5H10l-5.5 4v-4H4a1.5 1.5 0 0 1-1.5-1.5V6A1.5 1.5 0 0 1 4 4.5z'));
+ x.restore();
+ x.fillStyle = '#fff'; x.font = F(900, 80); x.fillText('Meowfess', P + 120, 156);
+ x.fillStyle = '#b8acc8'; x.font = F(600, 30); x.textAlign = 'right'; x.fillText(dateLabel(), W - P, 150); x.textAlign = 'left';
+ let y = 300;
+ x.fillStyle = '#fff'; x.font = F(900, 66);
+ wrapLines(x, m.per.length + ' хүн хамтдаа тоглолоо', W - 2 * P, 2).forEach(l => { x.fillText(l, P, y); y += 76; });
+ x.fillStyle = '#b8acc8'; x.font = F(600, 30);
+ x.fillText(wrapLines(x, m.decks.join(', '), W - 2 * P, 1)[0], P, y - 18);
+ y += 30;
+ const bw = (W - 2 * P - 40) / 3;
+ [[m.cards, 'карт'], [m.ok, 'чадсан'], [m.no, 'чадаагүй']].forEach(([v, lb], i) => {
+  const bx = P + i * (bw + 20);
+  rr(x, bx, y, bw, 168, 28); x.fillStyle = 'rgba(255,255,255,.08)'; x.fill();
+  x.fillStyle = '#fff'; x.font = F(900, 78); x.fillText(String(v), bx + 30, y + 98);
+  x.fillStyle = '#b8acc8'; x.font = F(600, 30); x.fillText(lb, bx + 30, y + 142);
+ });
+ y += 200;
+ const same = (A, B) => A && B && A.names.join() === B.names.join();
+ const second = m.brave && !same(m.brave, m.win) ? ['Хамгийн зоригтой', m.brave, 'удаа чадсан'] : ['Хамгийн нууцлаг', same(m.shy, m.win) ? null : m.shy, 'удаа чадаагүй'];
+ [['Ялагч', m.win, 'оноо'], second].forEach(([lb, L, unit]) => {
+  if (!L) return;
+  rr(x, P, y, W - 2 * P, 132, 28); x.fillStyle = 'rgba(255,255,255,.08)'; x.fill();
+  avatar(x, L.names[0], P + 72, y + 66, 42, false);
+  x.fillStyle = '#b8acc8'; x.font = F(600, 28); x.fillText(lb + ' · ' + L.max + ' ' + unit, P + 140, y + 54);
+  x.fillStyle = '#fff'; x.font = F(800, 44); x.fillText(wrapLines(x, L.names.join(', '), W - 2 * P - 170, 1)[0], P + 140, y + 104);
+  y += 152;
+ });
+ y += 10;
+ const shown = m.per.slice(0, 9);
+ shown.forEach((pp, i) => avatar(x, pp.p, P + 38 + i * 58, y + 38, 38, true));
+ if (m.per.length > shown.length) {
+  const cx = P + 38 + shown.length * 58;
+  x.beginPath(); x.arc(cx, y + 38, 38, 0, Math.PI * 2); x.fillStyle = '#ece6f1'; x.fill();
+  x.fillStyle = '#6c6179'; x.font = F(800, 28); x.textAlign = 'center'; x.fillText('+' + (m.per.length - shown.length), cx, y + 48); x.textAlign = 'left';
+ }
+ y += 110;
+ const like = m.liked[0];
+ const quote = like ? '«' + plain(like) + '»' : 'Найзуудаасаа асуулт асуудаг тоглоом. Нэг утсыг тойруулан дамжуулж, гарсан картыг чангаар уншаад биелүүлнэ.';
+ const cardH = Math.max(200, H - 110 - y);
+ rr(x, P, y, W - 2 * P, cardH, 36); x.fillStyle = '#fff'; x.fill();
+ x.fillStyle = '#6c6179'; x.font = F(700, 28); x.fillText(like ? 'Хамгийн их таалагдсан карт' : 'Meowfess гэж юу вэ?', P + 44, y + 64);
+ const avail = cardH - 130;
+ let size = like ? 64 : 44, lines;
+ for (; size >= 30; size -= 2) {
+  x.font = F(800, size);
+  lines = wrapLines(x, quote, W - 2 * P - 88, 99);
+  if (lines.length * size * 1.22 <= avail) break;
+ }
+ x.font = F(800, size);
+ lines = wrapLines(x, quote, W - 2 * P - 88, Math.max(1, Math.floor(avail / (size * 1.22))));
+ const lh = size * 1.22;
+ let qy = y + 96 + (avail - lines.length * lh) / 2 + size;
+ x.fillStyle = '#1c1428';
+ lines.forEach(l => { x.fillText(l, P + 44, qy); qy += lh; });
+ x.fillStyle = '#b8acc8'; x.font = F(600, 28);
+ x.fillText('Meowfess · Найзуудаасаа асуулт асуудаг тоглоом', P, H - 52);
+ return cv;
+}
+function shareMsg(t) { $('sMsg').textContent = t; }
+async function openShare() {
+ const m = S.sum || summary();
+ const img = $('sImg');
+ img.removeAttribute('src'); img.hidden = true;
+ $('sWait').hidden = false;
+ $('sSave').hidden = true; $('sSend').hidden = true;
+ shareMsg('');
+ openDlg($('shareDlg'));
+ let cv;
+ try { cv = await shareCanvas(m); } catch (e) { $('sWait').hidden = true; shareMsg('Зураг бэлдэж чадсангүй.'); return; }
+ S.blob = await new Promise(r => cv.toBlob(r, 'image/png'));
+ img.src = cv.toDataURL('image/png');
+ img.hidden = false; $('sWait').hidden = true;
+ let canSend = false;
+ if (!IN_CLAUDE && S.blob && navigator.canShare) {
+  try { canSend = navigator.canShare({ files: [new File([S.blob], 'meowfess.png', { type: 'image/png' })] }); } catch (e) {}
+ }
+ const canSave = !!(S.blob && (DL || !IN_CLAUDE));
+ $('sSend').hidden = !canSend;
+ $('sSave').hidden = !canSave;
+ shareMsg(canSave || canSend ? 'Хадгалаад Facebook, Instagram-даа оруулаарай.' : 'Зураг дээр удаан дарж хадгалаад Facebook, Instagram-даа оруулаарай.');
+}
+async function saveShare() {
+ if (!S.blob) return;
+ if (DL) {
+  try { await DL.save({ filename: 'meowfess.png', data: S.blob }); shareMsg('Зургийг хадгаллаа.'); return; }
+  catch (e) {
+   if (/declin|cancel|abort|denied/i.test(String((e && (e.code || e.name || e.message)) || ''))) { shareMsg('Хадгалаагүй.'); return; }
+   try { await DL.save({ filename: 'meowfess.png', data: new Uint8Array(await S.blob.arrayBuffer()) }); shareMsg('Зургийг хадгаллаа.'); return; }
+   catch (e2) { shareMsg('Хадгалж чадсангүй. Зураг дээр удаан дарж хадгална уу.'); return; }
+  }
+ }
+ const a = document.createElement('a');
+ a.href = URL.createObjectURL(S.blob); a.download = 'meowfess.png';
+ document.body.appendChild(a); a.click(); a.remove();
+ setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+ shareMsg('Зургийг хадгаллаа.');
+}
+async function sendShare() {
+ if (!S.blob) return;
+ try { await navigator.share({ files: [new File([S.blob], 'meowfess.png', { type: 'image/png' })], title: 'Meowfess' }); shareMsg(''); }
+ catch (e) { if (!e || e.name !== 'AbortError') shareMsg('Хуваалцаж чадсангүй. Зургаа хадгалаад оруулаарай.'); }
+}
+$('share').addEventListener('click', openShare);
+$('sSave').addEventListener('click', saveShare);
+$('sSend').addEventListener('click', sendShare);
+$('sClose').addEventListener('click', () => closeDlg($('shareDlg')));
+$('shareDlg').addEventListener('click', ev => { if (ev.target === $('shareDlg')) closeDlg($('shareDlg')); });
+$('ageDlg').addEventListener('cancel', () => { afterAge = null; ageDeck = null; });
+
+$('addf').addEventListener('submit', ev => {
+ ev.preventDefault();
+ const inp = $('nm');
+ const v = inp.value.trim().replace(/\s+/g, ' ').slice(0, 20);
+ if (!v) return;
+ if (S.players.some(p => p.toLowerCase() === v.toLowerCase())) { inp.select(); return; }
+ if (S.players.length >= 16) return;
+ S.players.push(v); save('hl_players', S.players);
+ inp.value = ''; renderSetup(); inp.focus();
+});
+$('setup').addEventListener('click', ev => {
+ const rm = ev.target.closest('[data-rm]');
+ if (rm) { S.players.splice(+rm.dataset.rm, 1); save('hl_players', S.players); renderSetup(); return; }
+ if (ev.target.closest('[data-open-custom]') || ev.target.closest('#editCustom')) { openCustom(); return; }
+ if (ev.target.closest('#nohot')) {
+  S.nohot = !S.nohot; save('hx_nohot', S.nohot);
+  if (S.nohot) { S.adult = false; S.decks = S.decks.filter(k => !isAdult(k)); save('hl_decks', S.decks); }
+  renderSetup(); return;
+ }
+ const md = ev.target.closest('[data-mode]');
+ if (md) { S.mode = md.dataset.mode; save('hl_mode', S.mode); renderSetup(); return; }
+ const ln = ev.target.closest('[data-len]');
+ if (ln) { S.len = +ln.dataset.len; save('hl_len', S.len); renderSetup(); return; }
+ const dk = ev.target.closest('[data-deck]');
+ if (dk) {
+  const k = dk.dataset.deck;
+  if (isLocked(k)) { openLock(k); return; }
+  if (isAdult(k) && !S.decks.includes(k) && !S.adult) { askAge(k, null); return; }
+  S.decks = S.decks.includes(k) ? S.decks.filter(x => x !== k) : S.decks.concat(k);
+  save('hl_decks', S.decks); renderSetup();
+ }
+});
+$('card').addEventListener('click', ev => {
+ const r = ev.target.closest('[data-rate]');
+ if (r) { rateCard(+r.dataset.rate); return; }
+ if (ev.target.closest('#tmr')) toggleTimer();
+});
+$('start').addEventListener('click', newGame);
+$('next').addEventListener('click', () => decide(true));
+$('skip').addEventListener('click', () => decide(false));
+$('undo').addEventListener('click', undo);
+$('toSetup').addEventListener('click', () => { renderSetup(); show('setup'); });
+$('toSetup2').addEventListener('click', () => { renderSetup(); show('setup'); });
+$('toEnd').addEventListener('click', renderEnd);
+$('toSetup').addEventListener('click', stopTimer);
+$('resume').addEventListener('click', () => { show('play'); if (cur() && !cur().res) renderPlay(false); else { S.len = Math.max(S.len, S.hist.length + 10); draw(); } });
+$('again').addEventListener('click', newGame);
+document.addEventListener('keydown', ev => {
+ if ($('play').hidden || document.querySelector('dialog[open]') || ev.target.closest('input,textarea')) return;
+ if (ev.key === 'ArrowRight') { if (owner(cur())) return; ev.preventDefault(); decide(true); }
+ else if (ev.key === 'ArrowLeft') { ev.preventDefault(); undo(); }
+});
+const cardEl = $('card');
+let sx = null, sy = 0;
+cardEl.addEventListener('pointerdown', ev => { if (ev.target.closest('button')) return; sx = ev.clientX; sy = ev.clientY; });
+cardEl.addEventListener('pointerup', ev => {
+ if (sx === null) return;
+ const dx = ev.clientX - sx, dy = ev.clientY - sy; sx = null;
+ if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) { if (dx > 0) undo(); else if (!owner(cur())) decide(true); }
+});
+cardEl.addEventListener('pointercancel', () => { sx = null; });
+
+renderTypes();
+renderSetup();
+}
+</script>
+</body>
+</html>
