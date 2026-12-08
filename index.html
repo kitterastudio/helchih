@@ -15,7 +15,8 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23f2483c'/%3E%3Cpath fill='%23fff' d='M8 8.5h16a1.5 1.5 0 0 1 1.5 1.5v9.5a1.5 1.5 0 0 1-1.5 1.5H14l-5.5 4v-4H8A1.5 1.5 0 0 1 6.5 19.5V10A1.5 1.5 0 0 1 8 8.5z'/%3E%3C/svg%3E">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
@@ -40,8 +41,7 @@ button{font-family:inherit;color:inherit}
 .grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:start}
 @media(max-width:800px){.grid{grid-template-columns:minmax(0,1fr)}}
 .brand{display:flex;align-items:center;gap:14px}
-.logo{flex:none;width:clamp(50px,9vw,66px);aspect-ratio:1;border-radius:30%;background:var(--q);display:grid;place-items:center;box-shadow:0 12px 26px -10px rgba(242,72,60,.75);transform:rotate(-7deg)}
-.logo svg{width:54%;height:54%;color:#fff}
+.logo{flex:none;display:block;width:clamp(50px,9vw,66px);height:auto;aspect-ratio:1;border-radius:28%;box-shadow:0 12px 26px -10px rgba(242,72,60,.75);transform:rotate(-7deg)}
 .brand h1{font-size:clamp(44px,10vw,76px);font-weight:900;line-height:1;letter-spacing:-.04em;margin:0}
 .lede{max-width:28em;margin:14px 0 0;font-size:17px;color:var(--mut)}
 .lede b{color:var(--ink);font-weight:700}
@@ -343,7 +343,7 @@ textarea::placeholder,.ab input::placeholder{color:var(--mut)}
  <div class="wrap">
   <div class="grid">
    <div class="hero">
-    <div class="brand"><span class="logo"><svg aria-hidden="true"><use href="#i-q"/></svg></span><h1>Meowfess</h1></div>
+    <div class="brand"><img class="logo" src="icon.svg" alt=""><h1>Meowfess</h1></div>
     <p class="lede">Найзуудаасаа асуулт асуудаг тоглоом. <b>Нэг утсыг тойруулан дамжуулж</b>, гарсан картыг чангаар уншаад биелүүлнэ.</p>
     <div class="fan" aria-hidden="true">
      <div class="fc f1 t-n"><span class="pill"><svg><use href="#i-n"/></svg>Гараа өргө</span><span class="fwho"><span class="avs"><span class="av" style="--c:#3b67f5;--s:22px">Б</span><span class="av" style="--c:#e23d7f;--s:22px">С</span><span class="av" style="--c:#0c9e86;--s:22px">Т</span></span><b>Бүгд</b> оролцоно</span><p>Мессежээ буруу хүн рүү явуулж байсан хүн гараа өргө.</p></div>
