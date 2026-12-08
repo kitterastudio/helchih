@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" rx="56" fill="#f2483c"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" rx="56" fill="#FFC529"/>
 <g transform="translate(14 44) scale(.8) rotate(-9 100 104)"><path d='M100 166 C60 166 30 150 30 119 C30 99 37 86 47 77 L46 46 Q46 33 57 38 L84 59 Q100 54 116 59 L143 38 Q154 33 154 46 L153 77 C163 86 170 99 170 119 C170 150 140 166 100 166 Z' fill='#191919'/><path d='M54 49 L77 63 Q64 66 56 73 Z' fill='#FF9EB1' stroke='#FF9EB1' stroke-width='5' stroke-linejoin='round'/><path d='M146 49 L123 63 Q136 66 144 73 Z' fill='#FF9EB1' stroke='#FF9EB1' stroke-width='5' stroke-linejoin='round'/><path d='M60 121 Q72 107 84 121' fill='none' stroke='#FFC529' stroke-width='7.5' stroke-linecap='round'/><path d='M116 121 Q128 107 140 121' fill='none' stroke='#FFC529' stroke-width='7.5' stroke-linecap='round'/><ellipse cx='57' cy='138' rx='11' ry='6.5' fill='#FF8FA3'/><ellipse cx='143' cy='138' rx='11' ry='6.5' fill='#FF8FA3'/><path d='M96.2 129 h7.6 q2.2 0 1 2 l-2.9 3.2 q-1.9 1.8 -3.8 0 l-2.9 -3.2 q-1.2 -2 1 -2z' fill='#FF9EB1'/><path d='M90.5 139.5 Q95.3 145.5 100 139 Q104.7 145.5 109.5 139.5' fill='none' stroke='#fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/></g>
 <path d="M130 24 H172 Q182 24 182 34 V54 Q182 64 172 64 H150 L136 76 V64 H130 Q120 64 120 54 V34 Q120 24 130 24 Z" fill="#fff"/>
-<circle cx="138" cy="44" r="4.2" fill="#f2483c"/><circle cx="151" cy="44" r="4.2" fill="#f2483c"/><circle cx="164" cy="44" r="4.2" fill="#f2483c"/>
-<rect x="30" y="30" width="12" height="6" rx="3" fill="#FFC529" transform="rotate(-30 36 33)"/>
+<circle cx="138" cy="44" r="4.2" fill="#191919"/><circle cx="151" cy="44" r="4.2" fill="#191919"/><circle cx="164" cy="44" r="4.2" fill="#191919"/>
+<rect x="30" y="30" width="12" height="6" rx="3" fill="#f2483c" transform="rotate(-30 36 33)"/>
 <circle cx="88" cy="24" r="4.5" fill="#fff"/>
-<circle cx="176" cy="118" r="4.5" fill="#FFC529"/>
+<circle cx="176" cy="118" r="4.5" fill="#f2483c"/>
 <rect x="166" y="158" width="12" height="6" rx="3" fill="#ffc2d6" transform="rotate(35 172 161)"/>
 <circle cx="24" cy="112" r="4" fill="#ffc2d6"/>
 </svg>
