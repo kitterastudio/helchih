@@ -1788,7 +1788,7 @@ function summary() {
 function renderEnd() {
  stopTimer();
  const m = S.sum = summary();
- shareImg(SHARE_BG[(S.decks || [])[0]] || 'default'); shareImg('cat-phone'); shareImg('cat-dance');  // хуваалцах зургийг урьдчилан ачаална
+ shareImg(SHARE_BG[(S.decks || [])[0]] || 'friends'); shareImg('cat-phone'); shareImg('cat-dance');  // хуваалцах зургийг урьдчилан ачаална
  if (S.gid && S.sent !== m.cards) { S.sent = m.cards; track('end', { cards: m.cards, ok: m.ok, no: m.no }); }
  const award = (lb, L, unit) => '<div class="aw">' + av(L.names[0], 46) + '<div><span>' + lb + '</span><b>' + L.names.map(esc).join(', ') + '</b><span>' + L.max + ' ' + unit + '</span></div></div>';
  let html = '<div class="stats">'
@@ -2027,7 +2027,7 @@ async function shareCanvas(m) {
  cv.width = W; cv.height = H;
  const x = cv.getContext('2d');
  const F = (w, s) => w + ' ' + s + 'px Montserrat, system-ui, sans-serif';
- const key = SHARE_BG[(S.decks || [])[0]] || 'default';
+ const key = SHARE_BG[(S.decks || [])[0]] || 'friends';
  const [fontsOk, bg, catPhone, catDance] = await Promise.all([
   document.fonts ? Promise.all(['900', '800', '700', '600'].map(w => document.fonts.load(F(w, 40), 'Meowfess өүё'))).catch(() => null) : null,
   shareImg(key), shareSticker('phone'), shareSticker('dance')
