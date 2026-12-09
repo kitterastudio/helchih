@@ -78,7 +78,7 @@ begin
   v_kind := coalesce(p->>'kind', '');
   v_game := lower(coalesce(p->>'game', ''));
   v_dev  := lower(coalesce(p->>'device', ''));
-  if v_kind not in ('start','end','lock','unlock') or v_game !~ '^[a-z0-9]{6,24}$' then
+  if v_kind not in ('start','end','lock','unlock','share') or v_game !~ '^[a-z0-9]{6,24}$' then
     return jsonb_build_object('ok', false);
   end if;
   if v_dev !~ '^[a-z0-9]{0,24}$' then v_dev := ''; end if;
@@ -86,7 +86,7 @@ begin
   if v_mode not in ('easy','ramp','deep') then v_mode := ''; end if;
   -- Сайтын SRC-тэй ИЖИЛ жагсаалт (index.html).
   v_src := coalesce(p->>'src', '');
-  if v_src not in ('direct','facebook','messenger','instagram','tiktok','youtube','google','kittera','other') then v_src := ''; end if;
+  if v_src not in ('direct','facebook','messenger','instagram','tiktok','youtube','google','kittera','share','other') then v_src := ''; end if;
   v_decks := '{}';
   if jsonb_typeof(p->'decks') = 'array' then
     select coalesce(array_agg(distinct d), '{}') into v_decks
@@ -134,3 +134,9 @@ revoke all on sequence helchih_plays_id_seq from anon, authenticated;
 commit;
 
 notify pgrst, 'reload schema';
+
+-- ── Хуваалцах (2026-12-09, CEO: «үнэгүй маркетинг») ──────────────────────
+-- kind 'share' = тоглоом дуусаад дүнгийн зургийг хадгалсан эсвэл илгээсэн (тоглолт бүрд нэг удаа, game = тоглолтын дугаар).
+-- src 'share' = хуваалцсан зураг дээрх холбоосоор (?s=share) орж ирсэн. Функцийн жагсаалт (дээрх log_helchih_play) аль хэдийн шинэчлэгдсэн.
+alter table helchih_plays drop constraint if exists helchih_plays_kind_chk;
+alter table helchih_plays add constraint helchih_plays_kind_chk check (kind in ('start','end','lock','unlock','share'));

@@ -238,8 +238,8 @@ textarea::placeholder,.ab input::placeholder{color:var(--mut)}
 .clist li.empty{display:block;padding:14px;background:none;color:var(--mut);font-size:14px}
 .clist small{display:block;font-size:12px;font-weight:700;color:var(--mut)}
 .clist p{margin:1px 0 0;font-size:15px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
-.simg{display:block;width:100%;height:auto;border-radius:18px;background:var(--bg3)}
-.simg.wait{aspect-ratio:4/5;display:grid;place-items:center;color:var(--mut);font-weight:700;font-size:15px}
+.simg{display:block;width:auto;max-width:100%;max-height:62vh;height:auto;margin:0 auto;border-radius:18px;background:var(--bg3)}
+.simg.wait{width:100%;aspect-ratio:9/16;max-height:62vh;display:grid;place-items:center;color:var(--mut);font-weight:700;font-size:15px}
 @media(max-width:600px){
  dialog{width:100vw;max-height:94dvh;margin:auto 0 0;border-radius:28px 28px 0 0;border-bottom:0}
  .dlg{max-height:94dvh}
@@ -407,7 +407,7 @@ textarea::placeholder,.ab input::placeholder{color:var(--mut)}
  <div class="wrap"><div class="pw">
   <h2 class="et">Тоглолт дууслаа</h2>
   <div id="sum"></div>
-  <button id="share" class="btn light wide" type="button"><svg aria-hidden="true"><use href="#i-share"/></svg>Зураг болгож хуваалцах</button>
+  <button id="share" class="btn cta wide" type="button"><svg aria-hidden="true"><use href="#i-share"/></svg>Зураг болгож хуваалцах</button>
   <div class="acts2">
    <button id="resume" class="btn soft" type="button">Үргэлжлүүлэх</button>
    <button id="again" class="btn cta" type="button">Шинээр эхлэх</button>
@@ -1591,6 +1591,7 @@ const SRC = (() => {
  try { const u = new URLSearchParams(location.search); q = (u.get('utm_source') || u.get('s') || '').toLowerCase(); } catch (e) {}
  try { h = document.referrer ? new URL(document.referrer).hostname.toLowerCase() : ''; } catch (e) {}
  const has = re => re.test(q) || re.test(h);
+ if (q === 'share') return 'share';
  if (/MessengerFor|Orca-Android|MESSENGER/i.test(ua) || has(/messenger/)) return 'messenger';
  if (/Instagram/i.test(ua) || has(/instagram|^ig$/)) return 'instagram';
  if (/FBAN|FBAV|FB_IAB|FBIOS/i.test(ua) || has(/facebook|^fb$|(^|\.)fb\.(com|me)$/)) return 'facebook';
@@ -1983,7 +1984,7 @@ function avatar(x, name, cx, cy, r, ring) {
 }
 function dateLabel() { const d = new Date(); return d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0'); }
 async function shareCanvas(m) {
- const W = 1080, H = 1350, P = 80, cv = document.createElement('canvas');
+ const W = 1080, H = 1920, P = 80, cv = document.createElement('canvas');
  cv.width = W; cv.height = H;
  const x = cv.getContext('2d');
  const F = (w, s) => w + ' ' + s + 'px Montserrat, system-ui, sans-serif';
@@ -2037,11 +2038,11 @@ async function shareCanvas(m) {
  y += 110;
  const like = m.liked[0];
  const quote = like ? '«' + plain(like) + '»' : 'Найзуудаасаа асуулт асуудаг тоглоом. Нэг утсыг тойруулан дамжуулж, гарсан картыг чангаар уншаад биелүүлнэ.';
- const cardH = Math.max(200, H - 110 - y);
+ const cardH = Math.max(200, H - 250 - y);
  rr(x, P, y, W - 2 * P, cardH, 36); x.fillStyle = '#fff'; x.fill();
  x.fillStyle = '#6c6179'; x.font = F(700, 28); x.fillText(like ? 'Хамгийн их таалагдсан карт' : 'Meowfess гэж юу вэ?', P + 44, y + 64);
  const avail = cardH - 130;
- let size = like ? 64 : 44, lines;
+ let size = like ? 72 : 60, lines;
  for (; size >= 30; size -= 2) {
   x.font = F(800, size);
   lines = wrapLines(x, quote, W - 2 * P - 88, 99);
@@ -2053,8 +2054,11 @@ async function shareCanvas(m) {
  let qy = y + 96 + (avail - lines.length * lh) / 2 + size;
  x.fillStyle = '#1c1428';
  lines.forEach(l => { x.fillText(l, P + 44, qy); qy += lh; });
- x.fillStyle = '#b8acc8'; x.font = F(600, 28);
- x.fillText('Meowfess · Найзуудаасаа асуулт асуудаг тоглоом', P, H - 52);
+ rr(x, P, H - 200, W - 2 * P, 120, 60); x.fillStyle = '#f2483c'; x.fill();
+ x.fillStyle = '#fff'; x.font = F(900, 48); x.textAlign = 'center';
+ x.fillText('Тоглох: meowfess.kittera.com', W / 2, H - 123); x.textAlign = 'left';
+ x.fillStyle = '#b8acc8'; x.font = F(600, 28); x.textAlign = 'center';
+ x.fillText('Найзуудаасаа асуулт асуудаг тоглоом · Үнэгүй', W / 2, H - 36); x.textAlign = 'left';
  return cv;
 }
 function shareMsg(t) { $('sMsg').textContent = t; }
@@ -2082,6 +2086,7 @@ async function openShare() {
 }
 async function saveShare() {
  if (!S.blob) return;
+ trackShare();
  if (DL) {
   try { await DL.save({ filename: 'meowfess.png', data: S.blob }); shareMsg('Зургийг хадгаллаа.'); return; }
   catch (e) {
@@ -2096,9 +2101,16 @@ async function saveShare() {
  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
  shareMsg('Зургийг хадгаллаа.');
 }
+// Хуваалцсан зургаар ирсэн хүн ?s=share-ээр танигдана (SRC). Хуваалцсаныг тоглолт бүрд нэг л удаа тоолно.
+const SHARE_URL = 'https://meowfess.kittera.com/?s=share';
+let SHARED_GID = '';
+function trackShare() {
+ if (!S.gid || SHARED_GID === S.gid) return;
+ SHARED_GID = S.gid; track('share');
+}
 async function sendShare() {
  if (!S.blob) return;
- try { await navigator.share({ files: [new File([S.blob], 'meowfess.png', { type: 'image/png' })], title: 'Meowfess' }); shareMsg(''); }
+ try { await navigator.share({ files: [new File([S.blob], 'meowfess.png', { type: 'image/png' })], title: 'Meowfess', text: 'Найзуудаасаа асуулт асуудаг тоглоом: ' + SHARE_URL }); shareMsg(''); trackShare(); }
  catch (e) { if (!e || e.name !== 'AbortError') shareMsg('Хуваалцаж чадсангүй. Зургаа хадгалаад оруулаарай.'); }
 }
 $('share').addEventListener('click', openShare);
