@@ -86,7 +86,7 @@ begin
   if v_mode not in ('easy','ramp','deep') then v_mode := ''; end if;
   -- Сайтын SRC-тэй ИЖИЛ жагсаалт (index.html).
   v_src := coalesce(p->>'src', '');
-  if v_src not in ('direct','facebook','messenger','instagram','tiktok','google','kittera','other') then v_src := ''; end if;
+  if v_src not in ('direct','facebook','messenger','instagram','tiktok','youtube','google','kittera','other') then v_src := ''; end if;
   v_decks := '{}';
   if jsonb_typeof(p->'decks') = 'array' then
     select coalesce(array_agg(distinct d), '{}') into v_decks

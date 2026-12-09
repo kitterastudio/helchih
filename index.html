@@ -1595,6 +1595,7 @@ const SRC = (() => {
  if (/Instagram/i.test(ua) || has(/instagram|^ig$/)) return 'instagram';
  if (/FBAN|FBAV|FB_IAB|FBIOS/i.test(ua) || has(/facebook|^fb$|(^|\.)fb\.(com|me)$/)) return 'facebook';
  if (/TikTok|musical_ly|Bytedance/i.test(ua) || has(/tiktok/)) return 'tiktok';
+ if (/YouTube|com\.google\.android\.youtube/i.test(ua) || has(/youtube|youtu\.be|^yt$/)) return 'youtube';
  if (has(/(^|\.)google\.|^google$/)) return 'google';
  if (/^(www\.)?kittera\.com$/.test(h)) return 'kittera';
  if (!h || /\.kittera\.com$/.test(h) || /\.github\.io$/.test(h)) return q ? 'other' : 'direct';
