@@ -1788,6 +1788,7 @@ function summary() {
 function renderEnd() {
  stopTimer();
  const m = S.sum = summary();
+ shareImg(SHARE_BG[(S.decks || [])[0]] || 'friends'); shareImg('cat-phone'); shareImg('cat-dance');  // хуваалцах зургийг урьдчилан ачаална
  if (S.gid && S.sent !== m.cards) { S.sent = m.cards; track('end', { cards: m.cards, ok: m.ok, no: m.no }); }
  const award = (lb, L, unit) => '<div class="aw">' + av(L.names[0], 46) + '<div><span>' + lb + '</span><b>' + L.names.map(esc).join(', ') + '</b><span>' + L.max + ' ' + unit + '</span></div></div>';
  let html = '<div class="stats">'
@@ -1983,82 +1984,126 @@ function avatar(x, name, cx, cy, r, ring) {
  x.textAlign = 'left'; x.textBaseline = 'alphabetic';
 }
 function dateLabel() { const d = new Date(); return d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0'); }
+// Хуваалцах зураг (2026-12-09 дизайн): stories 1080×1920. Дээд талд багцад тохирсон зураг (share/<багц>.jpg),
+// доор нь дүн, хамгийн таалагдсан карт, хар муурын стикер (share/cat-*.jpg, цагаан дэвсгэрийг ирмэгээс нь арилгана),
+// шар «Тоглох» товч. Зураг ачаалагдаагүй бол (Claude дээрх хувилбар г.м.) бараан дэвсгэр дээр ижил загвараар зурна.
+const SHARE_BG = { friends: 'friends', old: 'friends', men: 'friends', girls: 'friends', new: 'new', work: 'work', couple: 'couple', hot: 'couple', family: 'family' };
+const SHARE_IMG = {};
+function shareImg(name) {
+ if (!SHARE_IMG[name]) SHARE_IMG[name] = new Promise(res => {
+  const im = new Image(); im.decoding = 'async';
+  im.onload = () => res(im); im.onerror = () => res(null);
+  im.src = 'share/' + name + '.jpg';
+ });
+ return SHARE_IMG[name];
+}
+// Стикерийн цагаан дэвсгэрийг ирмэгээс эхлэн тунгалаг болгоно (муурын нүдний цагаан үлдэнэ).
+function cutWhite(im) {
+ const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;
+ const g = c.getContext('2d'); g.drawImage(im, 0, 0);
+ const d = g.getImageData(0, 0, c.width, c.height), p = d.data, W = c.width, H = c.height;
+ const seen = new Uint8Array(W * H), st = [];
+ const white = i => p[i * 4] > 228 && p[i * 4 + 1] > 228 && p[i * 4 + 2] > 228;
+ for (let x = 0; x < W; x++) { st.push(x, (H - 1) * W + x); }
+ for (let y = 0; y < H; y++) { st.push(y * W, y * W + W - 1); }
+ while (st.length) {
+  const i = st.pop();
+  if (seen[i] || !white(i)) continue;
+  seen[i] = 1; p[i * 4 + 3] = 0;
+  const x = i % W;
+  if (x > 0) st.push(i - 1); if (x < W - 1) st.push(i + 1);
+  if (i >= W) st.push(i - W); if (i < W * (H - 1)) st.push(i + W);
+ }
+ g.putImageData(d, 0, 0);
+ return c;
+}
+async function shareSticker(name) { const im = await shareImg('cat-' + name); return im ? cutWhite(im) : null; }
+function coverDraw(x, im, W, H) {
+ const s = Math.max(W / im.naturalWidth, H / im.naturalHeight), w = im.naturalWidth * s, h = im.naturalHeight * s;
+ x.drawImage(im, (W - w) / 2, -260, w, h);
+}
 async function shareCanvas(m) {
- const W = 1080, H = 1920, P = 80, cv = document.createElement('canvas');
+ const W = 1080, H = 1920, P = 64, cv = document.createElement('canvas');
  cv.width = W; cv.height = H;
  const x = cv.getContext('2d');
  const F = (w, s) => w + ' ' + s + 'px Montserrat, system-ui, sans-serif';
- try { await Promise.all(['900', '800', '700', '600'].map(w => document.fonts.load(F(w, 40), 'Meowfess өүё'))); } catch (e) {}
+ const key = SHARE_BG[(S.decks || [])[0]] || 'friends';
+ const [fontsOk, bg, catPhone, catDance] = await Promise.all([
+  document.fonts ? Promise.all(['900', '800', '700', '600'].map(w => document.fonts.load(F(w, 40), 'Meowfess өүё'))).catch(() => null) : null,
+  shareImg(key), shareSticker('phone'), shareSticker('dance')
+ ]);
+ // Дэвсгэр
  x.fillStyle = '#160e20'; x.fillRect(0, 0, W, H);
- let g = x.createRadialGradient(W, 0, 0, W, 0, W * 0.95);
- g.addColorStop(0, 'rgba(132,82,242,.5)'); g.addColorStop(1, 'rgba(132,82,242,0)');
- x.fillStyle = g; x.fillRect(0, 0, W, H);
- g = x.createRadialGradient(0, H * 0.6, 0, 0, H * 0.6, W * 0.85);
- g.addColorStop(0, 'rgba(242,72,60,.3)'); g.addColorStop(1, 'rgba(242,72,60,0)');
- x.fillStyle = g; x.fillRect(0, 0, W, H);
- x.save(); x.translate(P + 46, 128); x.rotate(-7 * Math.PI / 180);
- rr(x, -46, -46, 92, 92, 28); x.fillStyle = '#f2483c'; x.fill();
- x.scale(2.1, 2.1); x.translate(-12, -12.6); x.fillStyle = '#fff';
+ if (bg) coverDraw(x, bg, W, H);
+ let g = x.createLinearGradient(0, 640, 0, 1180);
+ g.addColorStop(0, 'rgba(22,14,32,0)'); g.addColorStop(1, 'rgba(22,14,32,.94)');
+ x.fillStyle = g; x.fillRect(0, 640, W, H - 640);
+ x.fillStyle = 'rgba(22,14,32,.94)'; x.fillRect(0, 1180, W, H - 1180);
+ g = x.createLinearGradient(0, 0, 0, 220);
+ g.addColorStop(0, 'rgba(22,14,32,.55)'); g.addColorStop(1, 'rgba(22,14,32,0)');
+ x.fillStyle = g; x.fillRect(0, 0, W, 220);
+ // Толгой: лого + огноо
+ rr(x, P, 56, 330, 92, 46); x.fillStyle = '#FFC529'; x.fill();
+ x.save(); x.translate(P + 46, 102); x.scale(1.5, 1.5); x.translate(-12, -12.6); x.fillStyle = '#160e20';
  x.fill(new Path2D('M4 4.5h16a1.5 1.5 0 0 1 1.5 1.5v9.5a1.5 1.5 0 0 1-1.5 1.5H10l-5.5 4v-4H4a1.5 1.5 0 0 1-1.5-1.5V6A1.5 1.5 0 0 1 4 4.5z'));
  x.restore();
- x.fillStyle = '#fff'; x.font = F(900, 80); x.fillText('Meowfess', P + 120, 156);
- x.fillStyle = '#b8acc8'; x.font = F(600, 30); x.textAlign = 'right'; x.fillText(dateLabel(), W - P, 150); x.textAlign = 'left';
- let y = 300;
- x.fillStyle = '#fff'; x.font = F(900, 66);
- wrapLines(x, m.per.length + ' хүн хамтдаа тоглолоо', W - 2 * P, 2).forEach(l => { x.fillText(l, P, y); y += 76; });
- x.fillStyle = '#b8acc8'; x.font = F(600, 30);
- x.fillText(wrapLines(x, m.decks.join(', '), W - 2 * P, 1)[0], P, y - 18);
- y += 30;
- const bw = (W - 2 * P - 40) / 3;
+ x.fillStyle = '#160e20'; x.font = F(900, 46); x.fillText('Meowfess', P + 84, 118);
+ x.fillStyle = '#fff'; x.font = F(700, 30); x.textAlign = 'right'; x.fillText(dateLabel(), W - P, 114); x.textAlign = 'left';
+ // Гарчиг
+ let y = 1000;
+ x.shadowColor = 'rgba(0,0,0,.45)'; x.shadowBlur = 24;
+ x.fillStyle = '#fff'; x.font = F(900, 78);
+ wrapLines(x, m.per.length + ' хүн хамтдаа тоглолоо', W - 2 * P, 2).forEach(l => { x.fillText(l, P, y); y += 86; });
+ x.shadowBlur = 0; x.shadowColor = 'transparent';
+ x.fillStyle = '#FFC529'; x.font = F(700, 32);
+ x.fillText(wrapLines(x, m.decks.join(' · '), W - 2 * P, 1)[0], P, y - 26);
+ y += 20;
+ // Тоо
+ const bw = (W - 2 * P - 32) / 3;
  [[m.cards, 'карт'], [m.ok, 'чадсан'], [m.no, 'чадаагүй']].forEach(([v, lb], i) => {
-  const bx = P + i * (bw + 20);
-  rr(x, bx, y, bw, 168, 28); x.fillStyle = 'rgba(255,255,255,.08)'; x.fill();
-  x.fillStyle = '#fff'; x.font = F(900, 78); x.fillText(String(v), bx + 30, y + 98);
-  x.fillStyle = '#b8acc8'; x.font = F(600, 30); x.fillText(lb, bx + 30, y + 142);
+  const bx = P + i * (bw + 16);
+  rr(x, bx, y, bw, 138, 30); x.fillStyle = 'rgba(255,255,255,.1)'; x.fill();
+  x.fillStyle = '#fff'; x.font = F(900, 64); x.fillText(String(v), bx + 28, y + 76);
+  x.fillStyle = '#c9bed8'; x.font = F(600, 28); x.fillText(lb, bx + 28, y + 116);
  });
- y += 200;
- const same = (A, B) => A && B && A.names.join() === B.names.join();
- const second = m.brave && !same(m.brave, m.win) ? ['Хамгийн зоригтой', m.brave, 'удаа чадсан'] : ['Хамгийн нууцлаг', same(m.shy, m.win) ? null : m.shy, 'удаа чадаагүй'];
- [['Ялагч', m.win, 'оноо'], second].forEach(([lb, L, unit]) => {
-  if (!L) return;
-  rr(x, P, y, W - 2 * P, 132, 28); x.fillStyle = 'rgba(255,255,255,.08)'; x.fill();
-  avatar(x, L.names[0], P + 72, y + 66, 42, false);
-  x.fillStyle = '#b8acc8'; x.font = F(600, 28); x.fillText(lb + ' · ' + L.max + ' ' + unit, P + 140, y + 54);
-  x.fillStyle = '#fff'; x.font = F(800, 44); x.fillText(wrapLines(x, L.names.join(', '), W - 2 * P - 170, 1)[0], P + 140, y + 104);
-  y += 152;
- });
- y += 10;
- const shown = m.per.slice(0, 9);
- shown.forEach((pp, i) => avatar(x, pp.p, P + 38 + i * 58, y + 38, 38, true));
- if (m.per.length > shown.length) {
-  const cx = P + 38 + shown.length * 58;
-  x.beginPath(); x.arc(cx, y + 38, 38, 0, Math.PI * 2); x.fillStyle = '#ece6f1'; x.fill();
-  x.fillStyle = '#6c6179'; x.font = F(800, 28); x.textAlign = 'center'; x.fillText('+' + (m.per.length - shown.length), cx, y + 48); x.textAlign = 'left';
+ y += 162;
+ // Ялагч
+ if (m.win) {
+  rr(x, P, y, W - 2 * P, 120, 30); x.fillStyle = 'rgba(255,255,255,.1)'; x.fill();
+  avatar(x, m.win.names[0], P + 64, y + 60, 40, false);
+  x.fillStyle = '#c9bed8'; x.font = F(600, 28); x.fillText('Ялагч · ' + m.win.max + ' оноо', P + 124, y + 48);
+  x.fillStyle = '#fff'; x.font = F(800, 42); x.fillText(wrapLines(x, m.win.names.join(', '), W - 2 * P - 330, 1)[0], P + 124, y + 96);
+  if (catDance) x.drawImage(catDance, W - P - 150, y - 26, 128, 170);
+  y += 144;
  }
- y += 110;
+ // Хамгийн таалагдсан карт
  const like = m.liked[0];
  const quote = like ? '«' + plain(like) + '»' : 'Найзуудаасаа асуулт асуудаг тоглоом. Нэг утсыг тойруулан дамжуулж, гарсан картыг чангаар уншаад биелүүлнэ.';
- const cardH = Math.max(200, H - 250 - y);
- rr(x, P, y, W - 2 * P, cardH, 36); x.fillStyle = '#fff'; x.fill();
- x.fillStyle = '#6c6179'; x.font = F(700, 28); x.fillText(like ? 'Хамгийн их таалагдсан карт' : 'Meowfess гэж юу вэ?', P + 44, y + 64);
- const avail = cardH - 130;
- let size = like ? 72 : 60, lines;
- for (; size >= 30; size -= 2) {
-  x.font = F(800, size);
-  lines = wrapLines(x, quote, W - 2 * P - 88, 99);
+ const cardTop = y, cardH = H - 200 - y;
+ rr(x, P, cardTop, W - 2 * P, cardH, 40); x.fillStyle = '#fff'; x.fill();
+ x.fillStyle = '#8a7f98'; x.font = F(700, 28); x.fillText(like ? 'Хамгийн их таалагдсан карт' : 'Meowfess гэж юу вэ?', P + 44, cardTop + 60);
+ const sw = catPhone ? 200 : 0, avail = cardH - 110, tw = W - 2 * P - 88 - sw;
+ let size = like ? 60 : 48, lines;
+ for (; size >= 28; size -= 2) {
+  x.font = F(800, size); lines = wrapLines(x, quote, tw, 99);
   if (lines.length * size * 1.22 <= avail) break;
  }
  x.font = F(800, size);
- lines = wrapLines(x, quote, W - 2 * P - 88, Math.max(1, Math.floor(avail / (size * 1.22))));
+ lines = wrapLines(x, quote, tw, Math.max(1, Math.floor(avail / (size * 1.22))));
  const lh = size * 1.22;
- let qy = y + 96 + (avail - lines.length * lh) / 2 + size;
+ let qy = cardTop + 84 + (avail - lines.length * lh) / 2 + size * 0.9;
  x.fillStyle = '#1c1428';
  lines.forEach(l => { x.fillText(l, P + 44, qy); qy += lh; });
- rr(x, P, H - 200, W - 2 * P, 120, 60); x.fillStyle = '#f2483c'; x.fill();
- x.fillStyle = '#fff'; x.font = F(900, 48); x.textAlign = 'center';
- x.fillText('Тоглох: meowfess.kittera.com', W / 2, H - 123); x.textAlign = 'left';
- x.fillStyle = '#b8acc8'; x.font = F(600, 28); x.textAlign = 'center';
- x.fillText('Найзуудаасаа асуулт асуудаг тоглоом · Үнэгүй', W / 2, H - 36); x.textAlign = 'left';
+ if (catPhone) {
+  const ch = Math.min(cardH - 30, 300), cw = ch * 325 / 430;
+  x.drawImage(catPhone, W - P - cw - 10, cardTop + cardH - ch - 6, cw, ch);
+ }
+ // Товч
+ rr(x, P, H - 168, W - 2 * P, 112, 56); x.fillStyle = '#FFC529'; x.fill();
+ x.fillStyle = '#160e20'; x.font = F(900, 44); x.textAlign = 'center';
+ x.fillText('Тоглох: meowfess.kittera.com', W / 2, H - 98);
+ x.fillStyle = '#c9bed8'; x.font = F(600, 26);
+ x.fillText('Найзуудаасаа асуулт асуудаг тоглоом · Үнэгүй', W / 2, H - 20); x.textAlign = 'left';
  return cv;
 }
 function shareMsg(t) { $('sMsg').textContent = t; }
