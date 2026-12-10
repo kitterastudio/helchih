@@ -1361,7 +1361,7 @@ const PH = {
  d:'Жишээ нь: 20 секунд бүжиглэ.',
  r:'Жишээ нь: 5 амьтан нэрлэ. Цаг 15 секунд.'
 };
-// Үнэгүй багцууд эхэнд, түгжээтэй (lock) нь араас нь. Насанд хүрэгчдийн (adult) багц бүрд нас асууна.
+// Энгийн багцууд эхэнд, насанд хүрэгчдийнх (adult, lock) араас нь. Насанд хүрэгчдийн багц бүрд нас асууна.
 const ORDER = ['friends','new','work','couple','family','old','men','girls','hot'];
 const DECK_ICON = { friends:'friends', new:'spark', work:'work', couple:'heart', family:'family', old:'secret', men:'men', girls:'girls', hot:'hot', custom:'pen' };
 // Нээх код: хуудсанд зөвхөн хэш нь байна (sha256('helchih:' + КОД)). Шинэ код = шинэ хэш нэмнэ.
@@ -1418,7 +1418,10 @@ const S = {
  queue: [], pos: 0, turn: 0, hist: [], pts: {}, sum: null, blob: null
 };
 // 18+ багцыг өмнөх удаагаас сэргээхгүй: шинэ бүлэг тоглох бүрд насаа баталгаажуулна.
-const isLocked = k => !!(DECKS[k] && DECKS[k].lock && !S.unlock);
+// Түгжээ түр унтраалттай (2026-12-10, CEO): төлбөр байхгүй тул бүх багц үнэгүй, насанд хүрэгчдийн багцад нас асуусаар.
+// true болговол lock:true багцууд дахин түгжигдэж, нээх кодоор нээгдэнэ.
+const PAYWALL = false;
+const isLocked = k => PAYWALL && !!(DECKS[k] && DECKS[k].lock && !S.unlock);
 S.decks = S.decks.filter(k => !isAdult(k) && !isLocked(k) && (k !== 'custom' || S.custom.length));
 if (!S.decks.length) S.decks = ['friends'];
 
